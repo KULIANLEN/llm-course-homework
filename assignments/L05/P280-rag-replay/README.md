@@ -2,6 +2,8 @@
 
 **题目出处**　L5 课件第 280 页，正文「复现环境与逐站检查」中的五组回放实验。第 276 至 279 页给出故障与对照场景。
 
+**代码仓库**　[https://github.com/KULIANLEN/llm-course-homework](https://github.com/KULIANLEN/llm-course-homework)
+
 本实验用 C-240 维修请求核验维修执行方、零件费承担方和现场工时费承担方。先用五组回放定位 A1 在哪个阶段缺失，再单独调整候选上限和工单金额，检查证据完整性与各分项结果。
 
 ## 数据与流程

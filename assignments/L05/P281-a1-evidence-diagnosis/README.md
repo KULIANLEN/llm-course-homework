@@ -2,6 +2,8 @@
 
 **题目出处**　L5 课件第 281 页，正文思考题「如果候选和完整证据包均有 A1，答复仍错，你下一次只改什么？」
 
+**代码仓库**　[https://github.com/KULIANLEN/llm-course-homework](https://github.com/KULIANLEN/llm-course-homework)
+
 ## 下一次只改什么
 
 先在同一次请求上记录从 A1 读出的合同号、设备、故障类别、过保状态、生效日和覆盖项目，并核对它们与工单及手册是否一致。若字段齐备且值正确，下一次只替换一个可检验的判断条件。这里选择**生效日起点的日期比较**，对照包含生效当天的 `event >= starts` 与故意排除当天的 `event > starts`。[规则核验脚本 run_lab.py](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L05/P280-rag-replay/run_lab.py)
