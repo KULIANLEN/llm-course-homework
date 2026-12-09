@@ -10,6 +10,8 @@
 
 本实验用 C-240 维修请求核验维修执行方、零件费承担方和现场工时费承担方。先用五组回放定位 A1 在哪个阶段缺失，再单独调整候选上限和工单金额，检查证据完整性与各分项结果。
 
+课件要求按五组场景运行并逐站核对请求、检索、组包和输出。我用课程展示的条款与日期重建十条合成记录，按同样的顺序记录结果。下面以正常组建立应得答案，再分别检查模拟故障、业务可见性和单变量调整。
+
 ## 数据与流程
 
 默认请求为核验员在 8 月 24 日核验 8 月 20 日的故障。合成索引共有十条记录，其中七份是正常核验所需的正式证据。其余是参考 FAQ、补充协议草案和外区附件。[合成输入 case.json](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L05/P280-rag-replay/case.json)
@@ -31,6 +33,12 @@ flowchart LR
 
 检索按身份、资料截止日、地区和文档状态过滤，再按词项计数的点积排序并截取前 `k` 条。组包移除参考 FAQ。核验器检查合同、登记册和 A1，随后分别计算执行方、零件费与工时费。[复现脚本 run_lab.py](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L05/P280-rag-replay/run_lab.py)
 
+### 正常组如何算出分项责任
+
+1. **选基准附件。** W-LW-v2 §2 规定签署早于 7 月 1 日且生效不晚于 7 月 15 日的合同沿用 v1。C-240 的 6 月 25 日和 7 月 10 日分别满足这两个条件。v1 的基准结果是集团授权维修点执行，客户承担零件与工时。
+2. **查 A1 是否可见且适用。** 8 月 24 日快照可读 8 月 22 日入库的 A1 和 8 月 23 日入库的登记册。对照工单和手册可确认合同为 C-240、设备为 MX-72、F17 属 M2 且已过保。事故发生在 8 月 20 日，达到 A1 的 8 月 15 日生效边界。
+3. **只覆盖零件费。** A1 将零件费承担方改为集团，工时承担方和维修执行方沿用 v1。金额从同一工单的分项字段读取，分别为 4,800 元和 1,200 元。输出逐项附上来源。[正常组分项答案及引用](https://github.com/KULIANLEN/llm-course-homework/blob/3fe8cf6ca078ce9d8a757b4be5d6a387a3ded363/assignments/L05/P280-rag-replay/runs/replay/normal/06_answer.json)
+
 ## 实验一｜五组回放与故障定位
 
 每组只改变一项请求条件或处理步骤。索引点数始终为 10。A1 在三站的去向用于定位断点，费用结果用于检查缺件时是否保留待核验状态。
@@ -48,6 +56,16 @@ flowchart LR
 - **检索故障**先查候选输出。索引点 4 仍可查到 A1，候选在应用排除条件后才缺件。回放正常过滤后，A1 回到候选与正式证据包。[检索故障的候选记录](https://github.com/KULIANLEN/llm-course-homework/blob/3fe8cf6ca078ce9d8a757b4be5d6a387a3ded363/assignments/L05/P280-rag-replay/runs/replay/drop_retrieval/04_retrieval.json)
 - **组包故障**先比对候选顺序。候选与正常组一致，组包输出才记录 `injected_assembly_drop`。复查时保留相同候选，恢复该条证据的组包。[组包故障的证据记录](https://github.com/KULIANLEN/llm-course-homework/blob/3fe8cf6ca078ce9d8a757b4be5d6a387a3ded363/assignments/L05/P280-rag-replay/runs/replay/drop_assembly/05_assembly.json)
 - **历史与角色对照**检查过滤是否符合业务边界。8 月 21 日尚不可读 8 月 22 日入库的 A1。一线角色也不具备读取该协议的权限。修复模拟故障后，这两项回放应继续给出待核验或转交。[五组实测摘要](https://github.com/KULIANLEN/llm-course-homework/blob/3fe8cf6ca078ce9d8a757b4be5d6a387a3ded363/assignments/L05/P280-rag-replay/runs/replay/summary.json)
+
+两组故障的最终 `status` 都是 `missing_required_evidence`，缺失项目都指向 A1。仅凭答复无法判断是哪一站丢件。下面按日志顺序定位第一次差异。
+
+| 产物 | 检索故障 | 组包故障 |
+|:--|:--|:--|
+| `02_index.json` | 索引点 4 仍是 A1 | 索引点 4 仍是 A1 |
+| `03_request.json` | `exclude_from_search` 为 `C-240-A1` | `exclude_from_search` 仍为 `null` |
+| `04_retrieval.json` | 7 条候选，无 A1。请求变更首先影响召回 | 8 条候选，A1 保持第 2 位，分数 15 |
+| `05_assembly.json` | 组包输入已经没有 A1 | `dropped` 记录 A1 被模拟移除，此处首次丢件 |
+| `06_answer.json` | 缺 A1，费用待核验 | 缺 A1，费用待核验 |
 
 ## 实验二｜候选上限与必要证据覆盖
 
@@ -79,7 +97,7 @@ flowchart LR
 
 ## 复现与核对
 
-在本题目录使用 Python 3.12 运行。脚本只使用标准库。第一条命令回放五组场景，第二条运行五档候选上限和三组金额对照。
+下载仓库后进入 `assignments/L05/P280-rag-replay`，使用 Python 3.12。脚本只使用标准库。两条命令分别回放五组场景，以及五档候选上限和三组金额对照。输出写入新目录，便于与提交时的记录对比。
 
 ```bash
 uv run --no-project --python 3.12 python run_lab.py --out runs/local_replay
@@ -88,4 +106,6 @@ uv run --no-project --python 3.12 python run_controls.py --out runs/local_contro
 
 先核对两份 `summary.json`。如果某组结果不同，依次查看该组的 `02_index.json`、`03_request.json`、`04_retrieval.json`、`05_assembly.json` 和 `06_answer.json`，找出第一次偏离正常组的阶段。[复现说明](https://github.com/KULIANLEN/llm-course-homework/blob/3fe8cf6ca078ce9d8a757b4be5d6a387a3ded363/assignments/L05/P280-rag-replay/%E5%A4%8D%E7%8E%B0%E8%AF%B4%E6%98%8E.txt)
 
-当前材料缺少课程原实验包、Windows 锁文件和 `verified` 记录。以上为 Python 3.12.13 下的合成数据结果，覆盖检索、组包与规则核验。课件的 Docling 解析、Qdrant Local 排序与 Haystack 环境仍需要原实验包才能逐项对照。[第 281 页生效日诊断](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L05/P281-a1-evidence-diagnosis/README.md)
+### 复现范围
+
+当前材料缺少课程原实验包、`requirements-win-py312.lock.txt` 和 `verified` 记录。以上是 Python 3.12.13 下合成数据的实测，可以独立核对检索、组包与规则核验。课件规定的 Windows 原环境仍需用原始数据和锁文件复跑，再对照 `verified`。本实验中的候选阈值与排序分数只对应当前十条合成记录。证据齐备后仍失答的情况另用日期边界实验检查。[第 281 页生效日诊断](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L05/P281-a1-evidence-diagnosis/README.md)
