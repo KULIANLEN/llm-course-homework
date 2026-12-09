@@ -1,0 +1,72 @@
+{
+  "filters": {
+    "region": "LW",
+    "role": "reviewer",
+    "cutoff": "2026-08-21",
+    "exclude_from_search": null
+  },
+  "allowed_kinds": [
+    "formal",
+    "reference"
+  ],
+  "query_terms": {
+    "C-240": 1,
+    "F17": 1,
+    "M2": 1,
+    "MX-72": 1,
+    "件费": 1,
+    "修点": 1,
+    "团授": 1,
+    "场工": 1,
+    "工时": 1,
+    "授权": 1,
+    "时费": 1,
+    "权维": 1,
+    "条款": 1,
+    "现场": 1,
+    "用条": 1,
+    "维修": 2,
+    "过保": 1,
+    "适用": 1,
+    "集团": 1,
+    "零件": 1
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "score": 18,
+      "id": "W-LW-v1",
+      "point": 2
+    },
+    {
+      "rank": 2,
+      "score": 12,
+      "id": "S-LW-819",
+      "point": 6
+    },
+    {
+      "rank": 3,
+      "score": 5,
+      "id": "P-MX72-r3",
+      "point": 5
+    },
+    {
+      "rank": 4,
+      "score": 5,
+      "id": "FAQ-MX72-11",
+      "point": 7
+    },
+    {
+      "rank": 5,
+      "score": 4,
+      "id": "C-240",
+      "point": 1
+    },
+    {
+      "rank": 6,
+      "score": 4,
+      "id": "W-LW-v2",
+      "point": 3
+    }
+  ]
+}

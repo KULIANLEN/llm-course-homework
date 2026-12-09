@@ -1,0 +1,68 @@
+{
+  "evidence": {
+    "W-LW-v1": {
+      "anchors": [
+        "W-LW-v1 §4"
+      ],
+      "text": "MX-72 已过保 M2 维修由集团授权维修点执行。客户支付零件费和现场工时费。",
+      "fields": {
+        "executor": "集团授权维修点",
+        "parts": "客户",
+        "labor": "客户"
+      }
+    },
+    "S-LW-819": {
+      "anchors": [
+        "S-LW-819 §1",
+        "S-LW-819 §2"
+      ],
+      "text": "C-240 工单。MX-72 于 8 月 20 日报 F17，已过保。维修零件费 4800 元，现场工时费 1200 元。",
+      "fields": {
+        "contract": "C-240",
+        "model": "MX-72",
+        "fault": "F17",
+        "event": "2026-08-20",
+        "out_of_warranty": true,
+        "charges": {
+          "parts": 4800,
+          "labor": 1200
+        }
+      }
+    },
+    "P-MX72-r3": {
+      "anchors": [
+        "P-MX72-r3 §6"
+      ],
+      "text": "设备 MX-72 故障 F17 属于 M2。维修时按照手册隔离和复测。",
+      "fields": {
+        "fault_classes": {
+          "F17": "M2"
+        }
+      }
+    },
+    "C-240": {
+      "anchors": [
+        "C-240 §7"
+      ],
+      "text": "企业合同 C-240。维修基准由附件过渡条款决定。正式补充协议可以覆盖其明示的费用项目。",
+      "fields": {
+        "signed": "2026-06-25",
+        "effective": "2026-07-10"
+      }
+    },
+    "W-LW-v2": {
+      "anchors": [
+        "W-LW-v2 §2"
+      ],
+      "text": "附件过渡条款。合同签署早于 7 月 1 日且生效不晚于 7 月 15 日，维修适用 v1 附件。",
+      "fields": {
+        "signed_before": "2026-07-01",
+        "effective_through": "2026-07-15",
+        "baseline": "W-LW-v1"
+      }
+    }
+  },
+  "dropped": {
+    "FAQ-MX72-11": "reference_only"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "query": "C-240 MX-72 F17 过保 M2 维修 零件费 现场工时费 集团授权维修点 适用条款",
+  "contract": "C-240",
+  "model": "MX-72",
+  "fault": "F17",
+  "region": "LW",
+  "role": "reviewer",
+  "event": "2026-08-20",
+  "cutoff": "2026-08-24",
+  "limit": 8,
+  "exclude_from_search": "C-240-A1"
+}

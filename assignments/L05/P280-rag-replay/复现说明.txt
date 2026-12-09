@@ -1,0 +1,30 @@
+L5 维修责任案例｜独立复现
+
+本附件按课件第 201 至 205、271 至 281 页重建十条合成记录。课件所述原实验包、原件和 Windows 锁文件未随当前材料提供。此处使用 Python 标准库进行稀疏词项检索和规则核验，记录是本次运行生成的。对照目标为五组参选计数、A1 去向、结果状态和费用分配。候选顺序和词项分数取决于合成语料。合成记录中的权限、入库日期和原文摘要用于还原本案例，无法据此还原课程原件。运行未包含 Docling、Qdrant、Haystack 或大模型调用。
+
+文件
+  case.json             十条合成记录、来源锚点和结构化字段
+  run_lab.py            检索、组包、规则核验及结果检查
+  runs/replay/          五组场景及各站 JSON
+  ../P281-a1-evidence-diagnosis/runs/boundary/    08-14、08-15 两组日期边界记录
+
+运行方式
+  在本目录用 Python 3.12 执行。无需安装第三方依赖。以下命令把新记录写入单独目录，便于对照压缩包里的实测记录。
+
+    python3.12 run_lab.py --out runs/local_replay
+    python3.12 run_lab.py --suite boundary --out runs/local_boundary
+
+  如使用 uv 并且 Python 3.12 已安装，等价命令如下。
+
+    uv run --no-project --python 3.12 python run_lab.py --out runs/local_replay
+    uv run --no-project --python 3.12 python run_lab.py --suite boundary --out runs/local_boundary
+
+核对顺序
+  先读 summary.json，再查各场景目录的 02_index.json、03_request.json、
+  04_retrieval.json、05_assembly.json 和 06_answer.json。
+  正常组回答集团授权维修点执行、集团付零件费 4800 元、客户付工时费 1200 元。
+  两个故障组在不同阶段缺失 A1。历史组待核验，一线组转核验员。
+  日期边界组只改变事故日期及对应工单记录，核对 08-15 当天开始由集团付零件费。
+
+  --scenario 可以单独运行 normal、drop_retrieval、drop_assembly、
+  historical、frontline、event_0814 或 event_0815。--suite all 运行全部七组。

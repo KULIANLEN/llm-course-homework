@@ -1,0 +1,135 @@
+{
+  "engine": "Python standard-library sparse-count replay with synthetic inputs",
+  "python": "3.12.13",
+  "count_order": [
+    "index",
+    "retrieval",
+    "evidence"
+  ],
+  "check_status": "passed",
+  "scenarios": [
+    {
+      "name": "event_0814",
+      "counts": [
+        10,
+        8,
+        7
+      ],
+      "a1_at_each_stage": [
+        true,
+        true,
+        true
+      ],
+      "candidate_ids": [
+        "W-LW-v1",
+        "C-240-A1",
+        "S-LW-819",
+        "P-MX72-r3",
+        "FAQ-MX72-11",
+        "C-240",
+        "W-LW-v2",
+        "REG-C240"
+      ],
+      "answer": {
+        "status": "answered",
+        "baseline": "W-LW-v1",
+        "fault_class": "M2",
+        "a1_applies": false,
+        "executor": {
+          "party": "集团授权维修点",
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4"
+          ]
+        },
+        "parts": {
+          "party": "客户",
+          "amount_cny": 4800,
+          "sources": [
+            "S-LW-819 §1",
+            "P-MX72-r3 §6",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2",
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4"
+          ]
+        },
+        "labor": {
+          "party": "客户",
+          "amount_cny": 1200,
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        }
+      }
+    },
+    {
+      "name": "event_0815",
+      "counts": [
+        10,
+        8,
+        7
+      ],
+      "a1_at_each_stage": [
+        true,
+        true,
+        true
+      ],
+      "candidate_ids": [
+        "W-LW-v1",
+        "C-240-A1",
+        "S-LW-819",
+        "P-MX72-r3",
+        "FAQ-MX72-11",
+        "C-240",
+        "W-LW-v2",
+        "REG-C240"
+      ],
+      "answer": {
+        "status": "answered",
+        "baseline": "W-LW-v1",
+        "fault_class": "M2",
+        "a1_applies": true,
+        "executor": {
+          "party": "集团授权维修点",
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4"
+          ]
+        },
+        "parts": {
+          "party": "集团",
+          "amount_cny": 4800,
+          "sources": [
+            "S-LW-819 §1",
+            "P-MX72-r3 §6",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        },
+        "labor": {
+          "party": "客户",
+          "amount_cny": 1200,
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        }
+      }
+    }
+  ]
+}

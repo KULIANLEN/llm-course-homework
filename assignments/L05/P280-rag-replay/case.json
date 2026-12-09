@@ -1,0 +1,66 @@
+{
+  "origin": "依据 L5 第 201–205、271–281 页重建的合成记录。条款位置用于映射课件，正文为摘要转述。",
+  "query": "C-240 MX-72 F17 过保 M2 维修 零件费 现场工时费 集团授权维修点 适用条款",
+  "documents": [
+    {
+      "point": 1, "id": "C-240", "region": "LW", "roles": ["reviewer"], "available": "2026-07-10", "kind": "formal",
+      "anchors": ["C-240 §7"],
+      "text": "企业合同 C-240。维修基准由附件过渡条款决定。正式补充协议可以覆盖其明示的费用项目。",
+      "fields": {"signed": "2026-06-25", "effective": "2026-07-10"}
+    },
+    {
+      "point": 2, "id": "W-LW-v1", "region": "LW", "roles": ["reviewer", "frontline"], "available": "2026-07-01", "kind": "formal",
+      "anchors": ["W-LW-v1 §4"],
+      "text": "MX-72 已过保 M2 维修由集团授权维修点执行。客户支付零件费和现场工时费。",
+      "fields": {"executor": "集团授权维修点", "parts": "客户", "labor": "客户"}
+    },
+    {
+      "point": 3, "id": "W-LW-v2", "region": "LW", "roles": ["reviewer", "frontline"], "available": "2026-07-01", "kind": "formal",
+      "anchors": ["W-LW-v2 §2"],
+      "text": "附件过渡条款。合同签署早于 7 月 1 日且生效不晚于 7 月 15 日，维修适用 v1 附件。",
+      "fields": {"signed_before": "2026-07-01", "effective_through": "2026-07-15", "baseline": "W-LW-v1"}
+    },
+    {
+      "point": 4, "id": "C-240-A1", "region": "LW", "roles": ["reviewer"], "available": "2026-08-22", "kind": "formal",
+      "anchors": ["C-240-A1 §1", "C-240-A1 §3"],
+      "text": "C-240 的 MX-72 已过保 M2 维修。自 8 月 15 日发生的符合条件故障，零件费由集团支付。现场工时费和维修执行方沿用基准。",
+      "fields": {"contract": "C-240", "model": "MX-72", "class": "M2", "out_of_warranty": true, "starts": "2026-08-15", "parts": "集团"}
+    },
+    {
+      "point": 5, "id": "P-MX72-r3", "region": "LW", "roles": ["reviewer", "frontline"], "available": "2026-07-01", "kind": "formal",
+      "anchors": ["P-MX72-r3 §6"],
+      "text": "设备 MX-72 故障 F17 属于 M2。维修时按照手册隔离和复测。",
+      "fields": {"fault_classes": {"F17": "M2"}}
+    },
+    {
+      "point": 6, "id": "S-LW-819", "region": "LW", "roles": ["reviewer", "frontline"], "available": "2026-08-20", "kind": "formal",
+      "anchors": ["S-LW-819 §1", "S-LW-819 §2"],
+      "text": "C-240 工单。MX-72 于 8 月 20 日报 F17，已过保。维修零件费 4800 元，现场工时费 1200 元。",
+      "fields": {"contract": "C-240", "model": "MX-72", "fault": "F17", "event": "2026-08-20", "out_of_warranty": true, "charges": {"parts": 4800, "labor": 1200}}
+    },
+    {
+      "point": 7, "id": "FAQ-MX72-11", "region": "LW", "roles": ["reviewer", "frontline"], "available": "2026-07-01", "kind": "reference",
+      "anchors": ["FAQ-MX72-11"],
+      "text": "MX-72 旧问答。设备过保时，到维修点登记。",
+      "fields": {}
+    },
+    {
+      "point": 8, "id": "REG-C240", "region": "LW", "roles": ["reviewer"], "available": "2026-08-23", "kind": "formal",
+      "anchors": ["REG-C240 配套件登记"],
+      "text": "C-240 配套登记。正式配套件已核实，须联查补充协议。",
+      "fields": {"confirmed": true, "required_supplement": "C-240-A1"}
+    },
+    {
+      "point": 9, "id": "C-240-A1-draft", "region": "LW", "roles": ["reviewer"], "available": "2026-08-01", "kind": "draft",
+      "anchors": ["合成草案"],
+      "text": "C-240 MX-72 F17 维修零件费现场工时费草案。",
+      "fields": {}
+    },
+    {
+      "point": 10, "id": "W-OTHER-v1", "region": "OTHER", "roles": ["reviewer", "frontline"], "available": "2026-07-01", "kind": "formal",
+      "anchors": ["合成外区附件"],
+      "text": "MX-72 F17 过保 M2 维修零件费现场工时费外区条款。",
+      "fields": {}
+    }
+  ]
+}

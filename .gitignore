@@ -1,0 +1,11 @@
+# Python local environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local experiment reruns
+**/runs/local_*/
+
+# Editor and OS files
+.DS_Store
