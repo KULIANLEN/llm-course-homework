@@ -5,18 +5,23 @@ L5 维修责任案例｜独立复现
 文件
   case.json             十条合成记录、来源锚点和结构化字段
   run_lab.py            检索、组包、规则核验及结果检查
+  run_controls.py       候选上限与工单金额的单变量对照
   runs/replay/          五组场景及各站 JSON
-  ../P281-a1-evidence-diagnosis/runs/boundary/    08-14、08-15 两组日期边界记录
+  runs/controls/        候选上限和金额对照的实测摘要
+  ../P281-a1-evidence-diagnosis/runs/boundary/       08-14、08-15 两组日期边界记录
+  ../P281-a1-evidence-diagnosis/runs/diagnostics/    三个日期的比较符成对对照
 
 运行方式
-  在本目录用 Python 3.12 执行。无需安装第三方依赖。以下命令把新记录写入单独目录，便于对照压缩包里的实测记录。
+  在本目录用 Python 3.12 执行。无需安装第三方依赖。以下命令把新记录写入单独目录，便于对照仓库里的实测记录。
 
     python3.12 run_lab.py --out runs/local_replay
+    python3.12 run_controls.py --out runs/local_controls
     python3.12 run_lab.py --suite boundary --out runs/local_boundary
 
   如使用 uv 并且 Python 3.12 已安装，等价命令如下。
 
     uv run --no-project --python 3.12 python run_lab.py --out runs/local_replay
+    uv run --no-project --python 3.12 python run_controls.py --out runs/local_controls
     uv run --no-project --python 3.12 python run_lab.py --suite boundary --out runs/local_boundary
 
 核对顺序

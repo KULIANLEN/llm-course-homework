@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from dataclasses import dataclass
 import json
+from operator import ge
 from pathlib import Path
 import platform
 import re
@@ -97,7 +98,7 @@ def assemble(candidates, by_id, injected_drop):
     return evidence, dropped
 
 
-def evaluate(request, evidence):
+def evaluate(request, evidence, *, event_date_matches=ge):
     if request["role"] == "frontline":
         return {"status": "refer_to_reviewer", "action": "转集团合同核验员"}
 
@@ -132,7 +133,7 @@ def evaluate(request, evidence):
         and order["model"] == supplement["model"]
         and fault_class == supplement["class"]
         and order["out_of_warranty"] == supplement["out_of_warranty"]
-        and order["event"] >= supplement["starts"]
+        and event_date_matches(order["event"], supplement["starts"])
     )
 
     baseline_refs = evidence[contract_id]["anchors"] + evidence["W-LW-v2"]["anchors"] + evidence[baseline_id]["anchors"]
@@ -168,9 +169,8 @@ def write_json(path, content):
     path.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def run_one(scenario, out):
-    query, docs = read_documents(scenario.event)
-    request = {
+def make_request(scenario, query):
+    return {
         "query": query,
         "contract": "C-240",
         "model": "MX-72",
@@ -182,6 +182,11 @@ def run_one(scenario, out):
         "limit": 8,
         "exclude_from_search": scenario.exclude_from_search,
     }
+
+
+def run_one(scenario, out):
+    query, docs = read_documents(scenario.event)
+    request = make_request(scenario, query)
     candidates = retrieve(query, docs, request)
     evidence, dropped = assemble(
         candidates, {doc["id"]: doc for doc in docs}, scenario.drop_from_assembly

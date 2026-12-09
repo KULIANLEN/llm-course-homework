@@ -1,0 +1,723 @@
+{
+  "input": "L5 synthetic C-240 replay",
+  "check_status": "passed",
+  "fixed_request": {
+    "query": "C-240 MX-72 F17 过保 M2 维修 零件费 现场工时费 集团授权维修点 适用条款",
+    "contract": "C-240",
+    "model": "MX-72",
+    "fault": "F17",
+    "region": "LW",
+    "role": "reviewer",
+    "event": "2026-08-20",
+    "cutoff": "2026-08-24",
+    "limit": 8,
+    "exclude_from_search": null
+  },
+  "required_evidence_ids": [
+    "C-240",
+    "C-240-A1",
+    "P-MX72-r3",
+    "REG-C240",
+    "S-LW-819",
+    "W-LW-v1",
+    "W-LW-v2"
+  ],
+  "budget_sweep": [
+    {
+      "candidates": [
+        {
+          "rank": 1,
+          "score": 18,
+          "id": "W-LW-v1",
+          "point": 2
+        },
+        {
+          "rank": 2,
+          "score": 15,
+          "id": "C-240-A1",
+          "point": 4
+        },
+        {
+          "rank": 3,
+          "score": 12,
+          "id": "S-LW-819",
+          "point": 6
+        },
+        {
+          "rank": 4,
+          "score": 5,
+          "id": "P-MX72-r3",
+          "point": 5
+        }
+      ],
+      "evidence_ids": [
+        "W-LW-v1",
+        "C-240-A1",
+        "S-LW-819",
+        "P-MX72-r3"
+      ],
+      "dropped": {},
+      "answer": {
+        "status": "missing_required_evidence",
+        "missing": [
+          "C-240",
+          "W-LW-v2"
+        ]
+      },
+      "limit": 4,
+      "missing_required": [
+        "C-240",
+        "REG-C240",
+        "W-LW-v2"
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "rank": 1,
+          "score": 18,
+          "id": "W-LW-v1",
+          "point": 2
+        },
+        {
+          "rank": 2,
+          "score": 15,
+          "id": "C-240-A1",
+          "point": 4
+        },
+        {
+          "rank": 3,
+          "score": 12,
+          "id": "S-LW-819",
+          "point": 6
+        },
+        {
+          "rank": 4,
+          "score": 5,
+          "id": "P-MX72-r3",
+          "point": 5
+        },
+        {
+          "rank": 5,
+          "score": 5,
+          "id": "FAQ-MX72-11",
+          "point": 7
+        },
+        {
+          "rank": 6,
+          "score": 4,
+          "id": "C-240",
+          "point": 1
+        }
+      ],
+      "evidence_ids": [
+        "W-LW-v1",
+        "C-240-A1",
+        "S-LW-819",
+        "P-MX72-r3",
+        "C-240"
+      ],
+      "dropped": {
+        "FAQ-MX72-11": "reference_only"
+      },
+      "answer": {
+        "status": "missing_required_evidence",
+        "missing": [
+          "W-LW-v2"
+        ]
+      },
+      "limit": 6,
+      "missing_required": [
+        "REG-C240",
+        "W-LW-v2"
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "rank": 1,
+          "score": 18,
+          "id": "W-LW-v1",
+          "point": 2
+        },
+        {
+          "rank": 2,
+          "score": 15,
+          "id": "C-240-A1",
+          "point": 4
+        },
+        {
+          "rank": 3,
+          "score": 12,
+          "id": "S-LW-819",
+          "point": 6
+        },
+        {
+          "rank": 4,
+          "score": 5,
+          "id": "P-MX72-r3",
+          "point": 5
+        },
+        {
+          "rank": 5,
+          "score": 5,
+          "id": "FAQ-MX72-11",
+          "point": 7
+        },
+        {
+          "rank": 6,
+          "score": 4,
+          "id": "C-240",
+          "point": 1
+        },
+        {
+          "rank": 7,
+          "score": 4,
+          "id": "W-LW-v2",
+          "point": 3
+        }
+      ],
+      "evidence_ids": [
+        "W-LW-v1",
+        "C-240-A1",
+        "S-LW-819",
+        "P-MX72-r3",
+        "C-240",
+        "W-LW-v2"
+      ],
+      "dropped": {
+        "FAQ-MX72-11": "reference_only"
+      },
+      "answer": {
+        "status": "registry_unconfirmed",
+        "baseline": "W-LW-v1",
+        "action": "费用待核验"
+      },
+      "limit": 7,
+      "missing_required": [
+        "REG-C240"
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "rank": 1,
+          "score": 18,
+          "id": "W-LW-v1",
+          "point": 2
+        },
+        {
+          "rank": 2,
+          "score": 15,
+          "id": "C-240-A1",
+          "point": 4
+        },
+        {
+          "rank": 3,
+          "score": 12,
+          "id": "S-LW-819",
+          "point": 6
+        },
+        {
+          "rank": 4,
+          "score": 5,
+          "id": "P-MX72-r3",
+          "point": 5
+        },
+        {
+          "rank": 5,
+          "score": 5,
+          "id": "FAQ-MX72-11",
+          "point": 7
+        },
+        {
+          "rank": 6,
+          "score": 4,
+          "id": "C-240",
+          "point": 1
+        },
+        {
+          "rank": 7,
+          "score": 4,
+          "id": "W-LW-v2",
+          "point": 3
+        },
+        {
+          "rank": 8,
+          "score": 1,
+          "id": "REG-C240",
+          "point": 8
+        }
+      ],
+      "evidence_ids": [
+        "W-LW-v1",
+        "C-240-A1",
+        "S-LW-819",
+        "P-MX72-r3",
+        "C-240",
+        "W-LW-v2",
+        "REG-C240"
+      ],
+      "dropped": {
+        "FAQ-MX72-11": "reference_only"
+      },
+      "answer": {
+        "status": "answered",
+        "baseline": "W-LW-v1",
+        "fault_class": "M2",
+        "a1_applies": true,
+        "executor": {
+          "party": "集团授权维修点",
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4"
+          ]
+        },
+        "parts": {
+          "party": "集团",
+          "amount_cny": 4800,
+          "sources": [
+            "S-LW-819 §1",
+            "P-MX72-r3 §6",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        },
+        "labor": {
+          "party": "客户",
+          "amount_cny": 1200,
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        }
+      },
+      "limit": 8,
+      "missing_required": []
+    },
+    {
+      "candidates": [
+        {
+          "rank": 1,
+          "score": 18,
+          "id": "W-LW-v1",
+          "point": 2
+        },
+        {
+          "rank": 2,
+          "score": 15,
+          "id": "C-240-A1",
+          "point": 4
+        },
+        {
+          "rank": 3,
+          "score": 12,
+          "id": "S-LW-819",
+          "point": 6
+        },
+        {
+          "rank": 4,
+          "score": 5,
+          "id": "P-MX72-r3",
+          "point": 5
+        },
+        {
+          "rank": 5,
+          "score": 5,
+          "id": "FAQ-MX72-11",
+          "point": 7
+        },
+        {
+          "rank": 6,
+          "score": 4,
+          "id": "C-240",
+          "point": 1
+        },
+        {
+          "rank": 7,
+          "score": 4,
+          "id": "W-LW-v2",
+          "point": 3
+        },
+        {
+          "rank": 8,
+          "score": 1,
+          "id": "REG-C240",
+          "point": 8
+        }
+      ],
+      "evidence_ids": [
+        "W-LW-v1",
+        "C-240-A1",
+        "S-LW-819",
+        "P-MX72-r3",
+        "C-240",
+        "W-LW-v2",
+        "REG-C240"
+      ],
+      "dropped": {
+        "FAQ-MX72-11": "reference_only"
+      },
+      "answer": {
+        "status": "answered",
+        "baseline": "W-LW-v1",
+        "fault_class": "M2",
+        "a1_applies": true,
+        "executor": {
+          "party": "集团授权维修点",
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4"
+          ]
+        },
+        "parts": {
+          "party": "集团",
+          "amount_cny": 4800,
+          "sources": [
+            "S-LW-819 §1",
+            "P-MX72-r3 §6",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        },
+        "labor": {
+          "party": "客户",
+          "amount_cny": 1200,
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        }
+      },
+      "limit": 10,
+      "missing_required": []
+    }
+  ],
+  "amount_controls": [
+    {
+      "scenario": "baseline",
+      "changed_field": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "score": 18,
+          "id": "W-LW-v1",
+          "point": 2
+        },
+        {
+          "rank": 2,
+          "score": 15,
+          "id": "C-240-A1",
+          "point": 4
+        },
+        {
+          "rank": 3,
+          "score": 12,
+          "id": "S-LW-819",
+          "point": 6
+        },
+        {
+          "rank": 4,
+          "score": 5,
+          "id": "P-MX72-r3",
+          "point": 5
+        },
+        {
+          "rank": 5,
+          "score": 5,
+          "id": "FAQ-MX72-11",
+          "point": 7
+        },
+        {
+          "rank": 6,
+          "score": 4,
+          "id": "C-240",
+          "point": 1
+        },
+        {
+          "rank": 7,
+          "score": 4,
+          "id": "W-LW-v2",
+          "point": 3
+        },
+        {
+          "rank": 8,
+          "score": 1,
+          "id": "REG-C240",
+          "point": 8
+        }
+      ],
+      "evidence_ids": [
+        "W-LW-v1",
+        "C-240-A1",
+        "S-LW-819",
+        "P-MX72-r3",
+        "C-240",
+        "W-LW-v2",
+        "REG-C240"
+      ],
+      "dropped": {
+        "FAQ-MX72-11": "reference_only"
+      },
+      "answer": {
+        "status": "answered",
+        "baseline": "W-LW-v1",
+        "fault_class": "M2",
+        "a1_applies": true,
+        "executor": {
+          "party": "集团授权维修点",
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4"
+          ]
+        },
+        "parts": {
+          "party": "集团",
+          "amount_cny": 4800,
+          "sources": [
+            "S-LW-819 §1",
+            "P-MX72-r3 §6",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        },
+        "labor": {
+          "party": "客户",
+          "amount_cny": 1200,
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "parts_amount_only",
+      "changed_field": "parts",
+      "original_amount_cny": 4800,
+      "new_amount_cny": 6500,
+      "candidates": [
+        {
+          "rank": 1,
+          "score": 18,
+          "id": "W-LW-v1",
+          "point": 2
+        },
+        {
+          "rank": 2,
+          "score": 15,
+          "id": "C-240-A1",
+          "point": 4
+        },
+        {
+          "rank": 3,
+          "score": 12,
+          "id": "S-LW-819",
+          "point": 6
+        },
+        {
+          "rank": 4,
+          "score": 5,
+          "id": "P-MX72-r3",
+          "point": 5
+        },
+        {
+          "rank": 5,
+          "score": 5,
+          "id": "FAQ-MX72-11",
+          "point": 7
+        },
+        {
+          "rank": 6,
+          "score": 4,
+          "id": "C-240",
+          "point": 1
+        },
+        {
+          "rank": 7,
+          "score": 4,
+          "id": "W-LW-v2",
+          "point": 3
+        },
+        {
+          "rank": 8,
+          "score": 1,
+          "id": "REG-C240",
+          "point": 8
+        }
+      ],
+      "evidence_ids": [
+        "W-LW-v1",
+        "C-240-A1",
+        "S-LW-819",
+        "P-MX72-r3",
+        "C-240",
+        "W-LW-v2",
+        "REG-C240"
+      ],
+      "dropped": {
+        "FAQ-MX72-11": "reference_only"
+      },
+      "answer": {
+        "status": "answered",
+        "baseline": "W-LW-v1",
+        "fault_class": "M2",
+        "a1_applies": true,
+        "executor": {
+          "party": "集团授权维修点",
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4"
+          ]
+        },
+        "parts": {
+          "party": "集团",
+          "amount_cny": 6500,
+          "sources": [
+            "S-LW-819 §1",
+            "P-MX72-r3 §6",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        },
+        "labor": {
+          "party": "客户",
+          "amount_cny": 1200,
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "labor_amount_only",
+      "changed_field": "labor",
+      "original_amount_cny": 1200,
+      "new_amount_cny": 1800,
+      "candidates": [
+        {
+          "rank": 1,
+          "score": 18,
+          "id": "W-LW-v1",
+          "point": 2
+        },
+        {
+          "rank": 2,
+          "score": 15,
+          "id": "C-240-A1",
+          "point": 4
+        },
+        {
+          "rank": 3,
+          "score": 12,
+          "id": "S-LW-819",
+          "point": 6
+        },
+        {
+          "rank": 4,
+          "score": 5,
+          "id": "P-MX72-r3",
+          "point": 5
+        },
+        {
+          "rank": 5,
+          "score": 5,
+          "id": "FAQ-MX72-11",
+          "point": 7
+        },
+        {
+          "rank": 6,
+          "score": 4,
+          "id": "C-240",
+          "point": 1
+        },
+        {
+          "rank": 7,
+          "score": 4,
+          "id": "W-LW-v2",
+          "point": 3
+        },
+        {
+          "rank": 8,
+          "score": 1,
+          "id": "REG-C240",
+          "point": 8
+        }
+      ],
+      "evidence_ids": [
+        "W-LW-v1",
+        "C-240-A1",
+        "S-LW-819",
+        "P-MX72-r3",
+        "C-240",
+        "W-LW-v2",
+        "REG-C240"
+      ],
+      "dropped": {
+        "FAQ-MX72-11": "reference_only"
+      },
+      "answer": {
+        "status": "answered",
+        "baseline": "W-LW-v1",
+        "fault_class": "M2",
+        "a1_applies": true,
+        "executor": {
+          "party": "集团授权维修点",
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4"
+          ]
+        },
+        "parts": {
+          "party": "集团",
+          "amount_cny": 4800,
+          "sources": [
+            "S-LW-819 §1",
+            "P-MX72-r3 §6",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        },
+        "labor": {
+          "party": "客户",
+          "amount_cny": 1800,
+          "sources": [
+            "C-240 §7",
+            "W-LW-v2 §2",
+            "W-LW-v1 §4",
+            "C-240-A1 §1",
+            "C-240-A1 §3",
+            "S-LW-819 §2"
+          ]
+        }
+      }
+    }
+  ]
+}
