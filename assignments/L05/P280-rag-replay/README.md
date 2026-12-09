@@ -28,7 +28,7 @@
 
 ## 运行和检查
 
-Python 3.12 环境无需安装第三方依赖。进入本题文件夹后，运行以下命令可重跑五组场景。
+Python 3.12 环境无需安装第三方依赖。进入本题文件夹后，运行以下命令可重跑五组场景。[复现脚本 run_lab.py](https://github.com/KULIANLEN/llm-course-homework/blob/6cf93b2dc0bb19d69281cb8c1ae373a74f184e94/assignments/L05/P280-rag-replay/run_lab.py) · [合成输入 case.json](https://github.com/KULIANLEN/llm-course-homework/blob/6cf93b2dc0bb19d69281cb8c1ae373a74f184e94/assignments/L05/P280-rag-replay/case.json)
 
 ```bash
 uv run --no-project --python 3.12 python run_lab.py --out runs/local_replay

@@ -17,7 +17,7 @@
 | 8 月 14 日 | 客户 | 客户 | 集团授权维修点 |
 | 8 月 15 日 | 集团 | 客户 | 集团授权维修点 |
 
-表中为合成数据方案的实测结果。可查看[两组实测摘要](runs/boundary/summary.json)、[8 月 14 日结果](runs/boundary/event_0814/06_answer.json)和[8 月 15 日结果](runs/boundary/event_0815/06_answer.json)。在本题目录运行以下命令，调用[案例复现脚本](../P280-rag-replay/run_lab.py)。
+表中为合成数据方案的实测结果。可查看[两组实测摘要](runs/boundary/summary.json)、[8 月 14 日结果](runs/boundary/event_0814/06_answer.json)和[8 月 15 日结果](runs/boundary/event_0815/06_answer.json)。在本题目录运行以下命令。[复现脚本 run_lab.py](https://github.com/KULIANLEN/llm-course-homework/blob/6cf93b2dc0bb19d69281cb8c1ae373a74f184e94/assignments/L05/P280-rag-replay/run_lab.py)
 
 ```bash
 uv run --no-project --python 3.12 python ../P280-rag-replay/run_lab.py --suite boundary --out runs/local_boundary
