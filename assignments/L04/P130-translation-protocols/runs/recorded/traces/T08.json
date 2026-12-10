@@ -1,0 +1,162 @@
+{
+  "case_id": "T08",
+  "split": "test",
+  "source": "Do not start the cycle if either the inlet or the outlet sensor reports a fault.",
+  "reference": "入口或出口传感器任一报故障，就不得启动循环。",
+  "raw_calls": {
+    "direct": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：inlet=入口，outlet=出口，cycle=循环\n原文：Do not start the cycle if either the inlet or the outlet sensor reports a fault.\n只输出译文。",
+      "output": "如果入口或出口传感器中任一报告故障，不得启动循环。",
+      "input_tokens": 79,
+      "output_tokens": 16,
+      "latency_s": 5.9306,
+      "seed": null,
+      "max_new_tokens": 62,
+      "stop": "eos"
+    },
+    "decompose": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：inlet=入口，outlet=出口，cycle=循环\n原文：Do not start the cycle if either the inlet or the outlet sensor reports a fault.\n先用一行简短分析列出关键约束，再另起一行以“译文：”开头给出完整译文。",
+      "output": "关键约束：禁止启动循环，条件为入口或出口传感器任一报告故障。\n译文：若入口或出口传感器中任一报告故障，不得启动循环。",
+      "input_tokens": 100,
+      "output_tokens": 37,
+      "latency_s": 12.8167,
+      "seed": null,
+      "max_new_tokens": 95,
+      "stop": "eos"
+    },
+    "candidate_pool": [
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：inlet=入口，outlet=出口，cycle=循环\n原文：Do not start the cycle if either the inlet or the outlet sensor reports a fault.\n只输出译文。",
+        "output": "如果入口或出口传感器报告故障，不得启动循环。",
+        "input_tokens": 79,
+        "output_tokens": 13,
+        "latency_s": 5.6802,
+        "seed": 4133,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      },
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：inlet=入口，outlet=出口，cycle=循环\n原文：Do not start the cycle if either the inlet or the outlet sensor reports a fault.\n只输出译文。",
+        "output": "如果入口或出口传感器中任一报告故障，不得启动循环。",
+        "input_tokens": 79,
+        "output_tokens": 16,
+        "latency_s": 6.7502,
+        "seed": 4134,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      },
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：inlet=入口，outlet=出口，cycle=循环\n原文：Do not start the cycle if either the inlet or the outlet sensor reports a fault.\n只输出译文。",
+        "output": "如果入口或出口传感器报告故障，不得启动循环。",
+        "input_tokens": 79,
+        "output_tokens": 13,
+        "latency_s": 5.7801,
+        "seed": 4135,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      }
+    ],
+    "verifier": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：inlet=入口，outlet=出口，cycle=循环\n原文：Do not start the cycle if either the inlet or the outlet sensor reports a fault.\n下列是同一段原文的三份候选。优先保留术语、义务、否定、数值和条件。选最忠实的一份，只输出数字1、2或3。\n1) 如果入口或出口传感器报告故障，不得启动循环。\n2) 如果入口或出口传感器中任一报告故障，不得启动循环。\n3) 如果入口或出口传感器报告故障，不得启动循环。",
+      "output": "2",
+      "input_tokens": 156,
+      "output_tokens": 2,
+      "latency_s": 4.362,
+      "seed": null,
+      "max_new_tokens": 10,
+      "stop": "eos"
+    }
+  },
+  "pool": [
+    {
+      "id": 1,
+      "translation": "如果入口或出口传感器报告故障，不得启动循环。",
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "id": 2,
+      "translation": "如果入口或出口传感器中任一报告故障，不得启动循环。",
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "id": 3,
+      "translation": "如果入口或出口传感器报告故障，不得启动循环。",
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "aggregation": {
+    "group_votes": [
+      2,
+      1,
+      2
+    ],
+    "group_count": 2,
+    "latency_s": 6.3e-05,
+    "tied_at_maximum": false
+  },
+  "outputs": {
+    "direct": {
+      "covered": true,
+      "result": {
+        "translation": "如果入口或出口传感器中任一报告故障，不得启动循环。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 1,
+        "input_tokens": 79,
+        "output_tokens": 16,
+        "latency_s": 5.9306
+      }
+    },
+    "decompose": {
+      "covered": true,
+      "result": {
+        "translation": "若入口或出口传感器中任一报告故障，不得启动循环。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 1,
+        "input_tokens": 100,
+        "output_tokens": 37,
+        "latency_s": 12.8167
+      }
+    },
+    "vote": {
+      "covered": true,
+      "selected_id": 1,
+      "result": {
+        "translation": "如果入口或出口传感器报告故障，不得启动循环。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 3,
+        "input_tokens": 237,
+        "output_tokens": 42,
+        "latency_s": 18.2105
+      },
+      "aggregation_s": 6.3e-05
+    },
+    "verify": {
+      "covered": true,
+      "selected_id": 2,
+      "fallback": false,
+      "result": {
+        "translation": "如果入口或出口传感器中任一报告故障，不得启动循环。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 4,
+        "input_tokens": 393,
+        "output_tokens": 44,
+        "latency_s": 22.5725
+      }
+    }
+  }
+}

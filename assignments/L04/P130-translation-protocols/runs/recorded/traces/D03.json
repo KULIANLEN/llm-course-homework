@@ -1,0 +1,170 @@
+{
+  "case_id": "D03",
+  "split": "development",
+  "source": "The motor shall not start until the access door is locked.",
+  "reference": "检修门锁定前，电机不得启动。",
+  "raw_calls": {
+    "direct": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：access door=检修门，motor=电机\n原文：The motor shall not start until the access door is locked.\n只输出译文。",
+      "output": "电机在检修门未锁紧前不得启动。",
+      "input_tokens": 70,
+      "output_tokens": 12,
+      "latency_s": 4.2943,
+      "seed": null,
+      "max_new_tokens": 62,
+      "stop": "eos"
+    },
+    "decompose": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：access door=检修门，motor=电机\n原文：The motor shall not start until the access door is locked.\n先用一行简短分析列出关键约束，再另起一行以“译文：”开头给出完整译文。",
+      "output": "关键约束：电机启动前必须确保检修门已锁定（义务强度为“不得”，条件为“直到...”，否定词为“shall not”，动作对象为“motor”，触发条件为“access door is locked”）\n\n译文：电机在检修门未锁定前不得启动。",
+      "input_tokens": 91,
+      "output_tokens": 62,
+      "latency_s": 16.7226,
+      "seed": null,
+      "max_new_tokens": 95,
+      "stop": "eos"
+    },
+    "candidate_pool": [
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：access door=检修门，motor=电机\n原文：The motor shall not start until the access door is locked.\n只输出译文。",
+        "output": "电机在检修门未锁紧前不得启动。",
+        "input_tokens": 70,
+        "output_tokens": 12,
+        "latency_s": 4.2955,
+        "seed": 4106,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      },
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：access door=检修门，motor=电机\n原文：The motor shall not start until the access door is locked.\n只输出译文。",
+        "output": "电机在检修门未锁定前不得启动。",
+        "input_tokens": 70,
+        "output_tokens": 11,
+        "latency_s": 4.0611,
+        "seed": 4107,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      },
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：access door=检修门，motor=电机\n原文：The motor shall not start until the access door is locked.\n只输出译文。",
+        "output": "电机在检修门锁紧前不得启动。",
+        "input_tokens": 70,
+        "output_tokens": 11,
+        "latency_s": 4.0423,
+        "seed": 4108,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      }
+    ],
+    "verifier": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：access door=检修门，motor=电机\n原文：The motor shall not start until the access door is locked.\n下列是同一段原文的三份候选。优先保留术语、义务、否定、数值和条件。选最忠实的一份，只输出数字1、2或3。\n1) 电机在检修门未锁紧前不得启动。\n2) 电机在检修门未锁定前不得启动。\n3) 电机在检修门锁紧前不得启动。",
+      "output": "2",
+      "input_tokens": 142,
+      "output_tokens": 2,
+      "latency_s": 3.1202,
+      "seed": null,
+      "max_new_tokens": 10,
+      "stop": "eos"
+    }
+  },
+  "pool": [
+    {
+      "id": 1,
+      "translation": "电机在检修门未锁紧前不得启动。",
+      "passed": false,
+      "failed_checks": [
+        "门锁定"
+      ]
+    },
+    {
+      "id": 2,
+      "translation": "电机在检修门未锁定前不得启动。",
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "id": 3,
+      "translation": "电机在检修门锁紧前不得启动。",
+      "passed": false,
+      "failed_checks": [
+        "门锁定"
+      ]
+    }
+  ],
+  "aggregation": {
+    "group_votes": [
+      1,
+      1,
+      1
+    ],
+    "group_count": 3,
+    "latency_s": 2.6e-05,
+    "tied_at_maximum": true
+  },
+  "outputs": {
+    "direct": {
+      "covered": false,
+      "result": {
+        "translation": "电机在检修门未锁紧前不得启动。",
+        "passed": false,
+        "failed_checks": [
+          "门锁定"
+        ]
+      },
+      "cost": {
+        "calls": 1,
+        "input_tokens": 70,
+        "output_tokens": 12,
+        "latency_s": 4.2943
+      }
+    },
+    "decompose": {
+      "covered": true,
+      "result": {
+        "translation": "电机在检修门未锁定前不得启动。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 1,
+        "input_tokens": 91,
+        "output_tokens": 62,
+        "latency_s": 16.7226
+      }
+    },
+    "vote": {
+      "covered": true,
+      "selected_id": 1,
+      "result": {
+        "translation": "电机在检修门未锁紧前不得启动。",
+        "passed": false,
+        "failed_checks": [
+          "门锁定"
+        ]
+      },
+      "cost": {
+        "calls": 3,
+        "input_tokens": 210,
+        "output_tokens": 34,
+        "latency_s": 12.3989
+      },
+      "aggregation_s": 2.6e-05
+    },
+    "verify": {
+      "covered": true,
+      "selected_id": 2,
+      "fallback": false,
+      "result": {
+        "translation": "电机在检修门未锁定前不得启动。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 4,
+        "input_tokens": 352,
+        "output_tokens": 36,
+        "latency_s": 15.5191
+      }
+    }
+  }
+}

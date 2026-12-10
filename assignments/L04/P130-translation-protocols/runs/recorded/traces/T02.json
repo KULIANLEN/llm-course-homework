@@ -1,0 +1,162 @@
+{
+  "case_id": "T02",
+  "split": "test",
+  "source": "The pressure shall not exceed 250 kPa except during the startup test.",
+  "reference": "除启动测试期间外，压力不得超过250 kPa。",
+  "raw_calls": {
+    "direct": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：startup test=启动测试\n原文：The pressure shall not exceed 250 kPa except during the startup test.\n只输出译文。",
+      "output": "压力不得超过250 kPa，除非在启动测试期间。",
+      "input_tokens": 71,
+      "output_tokens": 15,
+      "latency_s": 5.0026,
+      "seed": null,
+      "max_new_tokens": 62,
+      "stop": "eos"
+    },
+    "decompose": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：startup test=启动测试\n原文：The pressure shall not exceed 250 kPa except during the startup test.\n先用一行简短分析列出关键约束，再另起一行以“译文：”开头给出完整译文。",
+      "output": "关键约束：压力不得超过250 kPa，除非在启动测试期间。\n译文：压力在启动测试期间除外，不得超过250 kPa。",
+      "input_tokens": 92,
+      "output_tokens": 35,
+      "latency_s": 10.1138,
+      "seed": null,
+      "max_new_tokens": 95,
+      "stop": "eos"
+    },
+    "candidate_pool": [
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：startup test=启动测试\n原文：The pressure shall not exceed 250 kPa except during the startup test.\n只输出译文。",
+        "output": "压力不得超过250 kPa，除非进行启动测试。",
+        "input_tokens": 71,
+        "output_tokens": 14,
+        "latency_s": 4.8325,
+        "seed": 4115,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      },
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：startup test=启动测试\n原文：The pressure shall not exceed 250 kPa except during the startup test.\n只输出译文。",
+        "output": "压力不得超过250 kPa，除非在启动测试期间。",
+        "input_tokens": 71,
+        "output_tokens": 15,
+        "latency_s": 5.1185,
+        "seed": 4116,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      },
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：startup test=启动测试\n原文：The pressure shall not exceed 250 kPa except during the startup test.\n只输出译文。",
+        "output": "压力不得超过250 kPa，除非在启动测试期间。",
+        "input_tokens": 71,
+        "output_tokens": 15,
+        "latency_s": 5.1505,
+        "seed": 4117,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      }
+    ],
+    "verifier": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：startup test=启动测试\n原文：The pressure shall not exceed 250 kPa except during the startup test.\n下列是同一段原文的三份候选。优先保留术语、义务、否定、数值和条件。选最忠实的一份，只输出数字1、2或3。\n1) 压力不得超过250 kPa，除非进行启动测试。\n2) 压力不得超过250 kPa，除非在启动测试期间。\n3) 压力不得超过250 kPa，除非在启动测试期间。",
+      "output": "2",
+      "input_tokens": 159,
+      "output_tokens": 2,
+      "latency_s": 3.4235,
+      "seed": null,
+      "max_new_tokens": 10,
+      "stop": "eos"
+    }
+  },
+  "pool": [
+    {
+      "id": 1,
+      "translation": "压力不得超过250 kPa，除非进行启动测试。",
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "id": 2,
+      "translation": "压力不得超过250 kPa，除非在启动测试期间。",
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "id": 3,
+      "translation": "压力不得超过250 kPa，除非在启动测试期间。",
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "aggregation": {
+    "group_votes": [
+      1,
+      2,
+      2
+    ],
+    "group_count": 2,
+    "latency_s": 3.9e-05,
+    "tied_at_maximum": false
+  },
+  "outputs": {
+    "direct": {
+      "covered": true,
+      "result": {
+        "translation": "压力不得超过250 kPa，除非在启动测试期间。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 1,
+        "input_tokens": 71,
+        "output_tokens": 15,
+        "latency_s": 5.0026
+      }
+    },
+    "decompose": {
+      "covered": true,
+      "result": {
+        "translation": "压力在启动测试期间除外，不得超过250 kPa。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 1,
+        "input_tokens": 92,
+        "output_tokens": 35,
+        "latency_s": 10.1138
+      }
+    },
+    "vote": {
+      "covered": true,
+      "selected_id": 2,
+      "result": {
+        "translation": "压力不得超过250 kPa，除非在启动测试期间。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 3,
+        "input_tokens": 213,
+        "output_tokens": 44,
+        "latency_s": 15.1015
+      },
+      "aggregation_s": 3.9e-05
+    },
+    "verify": {
+      "covered": true,
+      "selected_id": 2,
+      "fallback": false,
+      "result": {
+        "translation": "压力不得超过250 kPa，除非在启动测试期间。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 4,
+        "input_tokens": 372,
+        "output_tokens": 46,
+        "latency_s": 18.525
+      }
+    }
+  }
+}

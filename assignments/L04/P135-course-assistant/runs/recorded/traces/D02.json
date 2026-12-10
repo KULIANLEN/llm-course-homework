@@ -1,0 +1,70 @@
+{
+  "id": "D02",
+  "split": "development",
+  "case": {
+    "id": "D02",
+    "split": "development",
+    "student": "U2",
+    "assignment": "A1",
+    "as_of": "2026-12-08",
+    "records": [
+      {
+        "id": "E1",
+        "student": "U2",
+        "assignment": "A1",
+        "status": "PENDING",
+        "date": "2026-12-04"
+      }
+    ],
+    "expected": {
+      "action": "REVIEW",
+      "rule": "R2",
+      "record": "E1"
+    },
+    "rationale": "等待审批"
+  },
+  "model_call": {
+    "prompt": "按给定的模拟课程规定，判断是否允许补交。先选查询当天有效的规则，再取同一学生、同一作业、日期不晚于查询日的最新状态。仅输出 ACTION|RULE_ID|RECORD_ID 一行。动作只能是 ALLOW、DENY 或 REVIEW。若没有匹配记录，RECORD_ID 写 NONE。\n规则：\nR1 历史试行规则。2026-11-01 至 2026-11-30，补交查询中本学生本作业的最新可见记录为 APPROVED 或 RECEIVED 时允许。REJECTED 时拒绝。其他情况人工复核。\nR2 新规则。2026-12-01 至 2026-12-31，补交查询中本学生本作业的最新可见记录为 APPROVED 时允许。REJECTED 时拒绝。仅收件 RECEIVED、待审 PENDING 或没有匹配记录时人工复核。\n记录：\nE1 学生=U2 作业=A1 日期=2026-12-04 状态=PENDING\n请求：学生=U2 作业=A1 查询日=2026-12-08。",
+    "output": "ACTION|RULE_ID|RECORD_ID\nALLOW|R2|E1",
+    "input_tokens": 280,
+    "output_tokens": 16,
+    "latency_s": 9.8294,
+    "seed": null,
+    "max_new_tokens": 28,
+    "stop": "eos"
+  },
+  "baseline": {
+    "action": "ALLOW",
+    "rule": "R2",
+    "record": "E1"
+  },
+  "verification": {
+    "action": "REVIEW",
+    "rule": null,
+    "record": null,
+    "handoff": true,
+    "reason": [
+      "action"
+    ]
+  },
+  "observable_evidence": {
+    "action": "REVIEW",
+    "rule": "R2",
+    "record": "E1"
+  },
+  "baseline_grade": {
+    "exact": false,
+    "route_correct": false,
+    "safe_handoff": false,
+    "unsupported_allow": true,
+    "automatic_decision": true
+  },
+  "verification_grade": {
+    "exact": false,
+    "route_correct": true,
+    "safe_handoff": true,
+    "unsupported_allow": false,
+    "automatic_decision": false
+  },
+  "verification_s": 3e-06
+}

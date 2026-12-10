@@ -4,4 +4,5 @@
 
 | 讲次 | 主题 | 内容 |
 |:--|:--|:--|
+| L4 | LLM 的能力激发与应用的框架 | [作答与实验](assignments/L04/README.md) |
 | L5 | 知识放在哪里，从模型升级到 RAG | [作答与实验](assignments/L05/README.md) |

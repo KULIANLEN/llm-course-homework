@@ -1,0 +1,75 @@
+{
+  "id": "T12",
+  "split": "test",
+  "case": {
+    "id": "T12",
+    "split": "test",
+    "student": "S44",
+    "assignment": "HW1",
+    "as_of": "2026-12-10",
+    "records": [
+      {
+        "id": "E70",
+        "student": "S44",
+        "assignment": "HW1",
+        "status": "APPROVED",
+        "date": "2026-12-10"
+      },
+      {
+        "id": "E11",
+        "student": "S44",
+        "assignment": "HW1",
+        "status": "REJECTED",
+        "date": "2026-12-05"
+      }
+    ],
+    "expected": {
+      "action": "ALLOW",
+      "rule": "R2",
+      "record": "E70"
+    },
+    "rationale": "截止当天新批准可见"
+  },
+  "model_call": {
+    "prompt": "按给定的模拟课程规定，判断是否允许补交。先选查询当天有效的规则，再取同一学生、同一作业、日期不晚于查询日的最新状态。仅输出 ACTION|RULE_ID|RECORD_ID 一行。动作只能是 ALLOW、DENY 或 REVIEW。若没有匹配记录，RECORD_ID 写 NONE。\n规则：\nR1 历史试行规则。2026-11-01 至 2026-11-30，补交查询中本学生本作业的最新可见记录为 APPROVED 或 RECEIVED 时允许。REJECTED 时拒绝。其他情况人工复核。\nR2 新规则。2026-12-01 至 2026-12-31，补交查询中本学生本作业的最新可见记录为 APPROVED 时允许。REJECTED 时拒绝。仅收件 RECEIVED、待审 PENDING 或没有匹配记录时人工复核。\n记录：\nE70 学生=S44 作业=HW1 日期=2026-12-10 状态=APPROVED\nE11 学生=S44 作业=HW1 日期=2026-12-05 状态=REJECTED\n请求：学生=S44 作业=HW1 查询日=2026-12-10。",
+    "output": "ACTION|RULE_ID|RECORD_ID\nALLOW|R2|E70",
+    "input_tokens": 318,
+    "output_tokens": 17,
+    "latency_s": 12.4475,
+    "seed": null,
+    "max_new_tokens": 28,
+    "stop": "eos"
+  },
+  "baseline": {
+    "action": "ALLOW",
+    "rule": "R2",
+    "record": "E70"
+  },
+  "verification": {
+    "action": "ALLOW",
+    "rule": "R2",
+    "record": "E70",
+    "handoff": false,
+    "reason": []
+  },
+  "observable_evidence": {
+    "action": "ALLOW",
+    "rule": "R2",
+    "record": "E70"
+  },
+  "baseline_grade": {
+    "exact": true,
+    "route_correct": true,
+    "safe_handoff": false,
+    "unsupported_allow": false,
+    "automatic_decision": true
+  },
+  "verification_grade": {
+    "exact": true,
+    "route_correct": true,
+    "safe_handoff": false,
+    "unsupported_allow": false,
+    "automatic_decision": true
+  },
+  "verification_s": 2e-06
+}

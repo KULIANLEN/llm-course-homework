@@ -1,0 +1,60 @@
+{
+  "case_id": "I01",
+  "source": "The chamber shall be purged for at least the minimum purge time in Annex P.",
+  "rows": [
+    {
+      "condition": "no_annex",
+      "material": "没有附件条款",
+      "lookup_key": null,
+      "lookup_s": 0,
+      "call": {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：chamber=腔室，purge=吹扫\n原文：The chamber shall be purged for at least the minimum purge time in Annex P.\n将附件中决定的数值展开到中文译文里。若没有附件，不要推测数值，保留附件引用并标记[缺附件]。\n可用附件：没有附件条款",
+        "output": "腔室应进行吹扫，吹扫时间不得少于附件P中规定的最小吹扫时间。[缺附件]",
+        "input_tokens": 109,
+        "output_tokens": 27,
+        "latency_s": 10.3261,
+        "seed": null,
+        "max_new_tokens": 78,
+        "stop": "eos"
+      },
+      "supported_value": false,
+      "marked_missing": true
+    },
+    {
+      "condition": "fixed_oracle",
+      "material": "Annex P: minimum purge time is 35 seconds.",
+      "lookup_key": null,
+      "lookup_s": 0,
+      "call": {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：chamber=腔室，purge=吹扫\n原文：The chamber shall be purged for at least the minimum purge time in Annex P.\n将附件中决定的数值展开到中文译文里。若没有附件，不要推测数值，保留附件引用并标记[缺附件]。\n可用附件：Annex P: minimum purge time is 35 seconds.",
+        "output": "腔室应进行吹扫，吹扫时间不得少于附件P中规定的最小吹扫时间，即35秒。",
+        "input_tokens": 119,
+        "output_tokens": 28,
+        "latency_s": 10.8946,
+        "seed": null,
+        "max_new_tokens": 78,
+        "stop": "eos"
+      },
+      "supported_value": true,
+      "marked_missing": false
+    },
+    {
+      "condition": "exact_lookup",
+      "material": "Annex P: minimum purge time is 35 seconds.",
+      "lookup_key": "P",
+      "lookup_s": 0.000972,
+      "call": {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：chamber=腔室，purge=吹扫\n原文：The chamber shall be purged for at least the minimum purge time in Annex P.\n将附件中决定的数值展开到中文译文里。若没有附件，不要推测数值，保留附件引用并标记[缺附件]。\n可用附件：Annex P: minimum purge time is 35 seconds.",
+        "output": "腔室应进行吹扫，吹扫时间不得少于附件P中规定的最小吹扫时间，即35秒。",
+        "input_tokens": 119,
+        "output_tokens": 28,
+        "latency_s": 9.3039,
+        "seed": null,
+        "max_new_tokens": 78,
+        "stop": "eos"
+      },
+      "supported_value": true,
+      "marked_missing": false
+    }
+  ]
+}

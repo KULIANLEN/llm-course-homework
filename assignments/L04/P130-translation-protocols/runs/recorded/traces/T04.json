@@ -1,0 +1,162 @@
+{
+  "case_id": "T04",
+  "split": "test",
+  "source": "Do not apply sealant to the vent. Apply two coats to the joint.",
+  "reference": "不得在通气口涂密封剂，接缝处应涂两层。",
+  "raw_calls": {
+    "direct": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：vent=通气口，joint=接缝，sealant=密封剂\n原文：Do not apply sealant to the vent. Apply two coats to the joint.\n只输出译文。",
+      "output": "不得将密封剂施加于通气口。接缝处应施加两层密封剂。",
+      "input_tokens": 82,
+      "output_tokens": 23,
+      "latency_s": 7.1583,
+      "seed": null,
+      "max_new_tokens": 62,
+      "stop": "eos"
+    },
+    "decompose": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：vent=通气口，joint=接缝，sealant=密封剂\n原文：Do not apply sealant to the vent. Apply two coats to the joint.\n先用一行简短分析列出关键约束，再另起一行以“译文：”开头给出完整译文。",
+      "output": "禁止在通气口上涂抹密封剂。接缝处须涂两层密封剂。\n译文：不得在通气口上施加密封剂。接缝处须涂两层密封剂。",
+      "input_tokens": 103,
+      "output_tokens": 45,
+      "latency_s": 12.9565,
+      "seed": null,
+      "max_new_tokens": 95,
+      "stop": "eos"
+    },
+    "candidate_pool": [
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：vent=通气口，joint=接缝，sealant=密封剂\n原文：Do not apply sealant to the vent. Apply two coats to the joint.\n只输出译文。",
+        "output": "不得在通气口上涂抹密封剂。接缝处应涂两层密封剂。",
+        "input_tokens": 82,
+        "output_tokens": 21,
+        "latency_s": 6.8441,
+        "seed": 4121,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      },
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：vent=通气口，joint=接缝，sealant=密封剂\n原文：Do not apply sealant to the vent. Apply two coats to the joint.\n只输出译文。",
+        "output": "不得将密封剂施加于通气口。接缝处应涂刷两层密封剂。",
+        "input_tokens": 82,
+        "output_tokens": 23,
+        "latency_s": 7.2224,
+        "seed": 4122,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      },
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：vent=通气口，joint=接缝，sealant=密封剂\n原文：Do not apply sealant to the vent. Apply two coats to the joint.\n只输出译文。",
+        "output": "不得将密封剂施用于通气口。接缝处须涂两层密封剂。",
+        "input_tokens": 82,
+        "output_tokens": 21,
+        "latency_s": 6.8779,
+        "seed": 4123,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      }
+    ],
+    "verifier": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：vent=通气口，joint=接缝，sealant=密封剂\n原文：Do not apply sealant to the vent. Apply two coats to the joint.\n下列是同一段原文的三份候选。优先保留术语、义务、否定、数值和条件。选最忠实的一份，只输出数字1、2或3。\n1) 不得在通气口上涂抹密封剂。接缝处应涂两层密封剂。\n2) 不得将密封剂施加于通气口。接缝处应涂刷两层密封剂。\n3) 不得将密封剂施用于通气口。接缝处须涂两层密封剂。",
+      "output": "3",
+      "input_tokens": 185,
+      "output_tokens": 2,
+      "latency_s": 4.2647,
+      "seed": null,
+      "max_new_tokens": 10,
+      "stop": "eos"
+    }
+  },
+  "pool": [
+    {
+      "id": 1,
+      "translation": "不得在通气口上涂抹密封剂。接缝处应涂两层密封剂。",
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "id": 2,
+      "translation": "不得将密封剂施加于通气口。接缝处应涂刷两层密封剂。",
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "id": 3,
+      "translation": "不得将密封剂施用于通气口。接缝处须涂两层密封剂。",
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "aggregation": {
+    "group_votes": [
+      1,
+      1,
+      1
+    ],
+    "group_count": 3,
+    "latency_s": 3.6e-05,
+    "tied_at_maximum": true
+  },
+  "outputs": {
+    "direct": {
+      "covered": true,
+      "result": {
+        "translation": "不得将密封剂施加于通气口。接缝处应施加两层密封剂。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 1,
+        "input_tokens": 82,
+        "output_tokens": 23,
+        "latency_s": 7.1583
+      }
+    },
+    "decompose": {
+      "covered": true,
+      "result": {
+        "translation": "不得在通气口上施加密封剂。接缝处须涂两层密封剂。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 1,
+        "input_tokens": 103,
+        "output_tokens": 45,
+        "latency_s": 12.9565
+      }
+    },
+    "vote": {
+      "covered": true,
+      "selected_id": 1,
+      "result": {
+        "translation": "不得在通气口上涂抹密封剂。接缝处应涂两层密封剂。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 3,
+        "input_tokens": 246,
+        "output_tokens": 65,
+        "latency_s": 20.9444
+      },
+      "aggregation_s": 3.6e-05
+    },
+    "verify": {
+      "covered": true,
+      "selected_id": 3,
+      "fallback": false,
+      "result": {
+        "translation": "不得将密封剂施用于通气口。接缝处须涂两层密封剂。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 4,
+        "input_tokens": 431,
+        "output_tokens": 67,
+        "latency_s": 25.2091
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "case_id": "T06",
+  "split": "test",
+  "source": "Only the supervisor may reset the counter after both guards are closed.",
+  "reference": "仅当两个防护罩都已关闭时，才允许主管重置计数器。",
+  "raw_calls": {
+    "direct": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：supervisor=主管，guard=防护罩，counter=计数器\n原文：Only the supervisor may reset the counter after both guards are closed.\n只输出译文。",
+      "output": "只有主管可以在两个防护罩关闭后重置计数器。",
+      "input_tokens": 77,
+      "output_tokens": 15,
+      "latency_s": 5.4047,
+      "seed": null,
+      "max_new_tokens": 62,
+      "stop": "eos"
+    },
+    "decompose": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：supervisor=主管，guard=防护罩，counter=计数器\n原文：Only the supervisor may reset the counter after both guards are closed.\n先用一行简短分析列出关键约束，再另起一行以“译文：”开头给出完整译文。",
+      "output": "关键约束：仅限主管操作；必须在两个防护罩均关闭后；方可重置计数器；无其他人员权限；无时间或数量限制；操作条件为双防护罩闭合。\n\n译文：只有主管在两个防护罩均关闭后方可重置计数器。",
+      "input_tokens": 98,
+      "output_tokens": 64,
+      "latency_s": 19.4638,
+      "seed": null,
+      "max_new_tokens": 95,
+      "stop": "eos"
+    },
+    "candidate_pool": [
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：supervisor=主管，guard=防护罩，counter=计数器\n原文：Only the supervisor may reset the counter after both guards are closed.\n只输出译文。",
+        "output": "只有主管可以在两个防护罩都关闭后重置计数器。",
+        "input_tokens": 77,
+        "output_tokens": 16,
+        "latency_s": 5.7265,
+        "seed": 4127,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      },
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：supervisor=主管，guard=防护罩，counter=计数器\n原文：Only the supervisor may reset the counter after both guards are closed.\n只输出译文。",
+        "output": "只有主管在两个防护罩关闭后才能重置计数器。",
+        "input_tokens": 77,
+        "output_tokens": 16,
+        "latency_s": 5.6435,
+        "seed": 4128,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      },
+      {
+        "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：supervisor=主管，guard=防护罩，counter=计数器\n原文：Only the supervisor may reset the counter after both guards are closed.\n只输出译文。",
+        "output": "只有主管可以在两个防护罩关闭后重置计数器。",
+        "input_tokens": 77,
+        "output_tokens": 15,
+        "latency_s": 5.4261,
+        "seed": 4129,
+        "max_new_tokens": 62,
+        "stop": "eos"
+      }
+    ],
+    "verifier": {
+      "prompt": "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、条件、数字、单位和界限。使用指定术语。\n术语：supervisor=主管，guard=防护罩，counter=计数器\n原文：Only the supervisor may reset the counter after both guards are closed.\n下列是同一段原文的三份候选。优先保留术语、义务、否定、数值和条件。选最忠实的一份，只输出数字1、2或3。\n1) 只有主管可以在两个防护罩都关闭后重置计数器。\n2) 只有主管在两个防护罩关闭后才能重置计数器。\n3) 只有主管可以在两个防护罩关闭后重置计数器。",
+      "output": "1",
+      "input_tokens": 165,
+      "output_tokens": 2,
+      "latency_s": 4.0719,
+      "seed": null,
+      "max_new_tokens": 10,
+      "stop": "eos"
+    }
+  },
+  "pool": [
+    {
+      "id": 1,
+      "translation": "只有主管可以在两个防护罩都关闭后重置计数器。",
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "id": 2,
+      "translation": "只有主管在两个防护罩关闭后才能重置计数器。",
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "id": 3,
+      "translation": "只有主管可以在两个防护罩关闭后重置计数器。",
+      "passed": true,
+      "failed_checks": []
+    }
+  ],
+  "aggregation": {
+    "group_votes": [
+      1,
+      1,
+      1
+    ],
+    "group_count": 3,
+    "latency_s": 3.1e-05,
+    "tied_at_maximum": true
+  },
+  "outputs": {
+    "direct": {
+      "covered": true,
+      "result": {
+        "translation": "只有主管可以在两个防护罩关闭后重置计数器。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 1,
+        "input_tokens": 77,
+        "output_tokens": 15,
+        "latency_s": 5.4047
+      }
+    },
+    "decompose": {
+      "covered": true,
+      "result": {
+        "translation": "只有主管在两个防护罩均关闭后方可重置计数器。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 1,
+        "input_tokens": 98,
+        "output_tokens": 64,
+        "latency_s": 19.4638
+      }
+    },
+    "vote": {
+      "covered": true,
+      "selected_id": 1,
+      "result": {
+        "translation": "只有主管可以在两个防护罩都关闭后重置计数器。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 3,
+        "input_tokens": 231,
+        "output_tokens": 47,
+        "latency_s": 16.7961
+      },
+      "aggregation_s": 3.1e-05
+    },
+    "verify": {
+      "covered": true,
+      "selected_id": 1,
+      "fallback": false,
+      "result": {
+        "translation": "只有主管可以在两个防护罩都关闭后重置计数器。",
+        "passed": true,
+        "failed_checks": []
+      },
+      "cost": {
+        "calls": 4,
+        "input_tokens": 396,
+        "output_tokens": 49,
+        "latency_s": 20.868
+      }
+    }
+  }
+}
