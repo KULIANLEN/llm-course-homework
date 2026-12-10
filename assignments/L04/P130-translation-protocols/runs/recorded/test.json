@@ -1,0 +1,1152 @@
+[
+  {
+    "case": {
+      "id": "T01",
+      "row": "C:257",
+      "checks": "保留章节号7.7.1.3及规则7.3，区分肯定句和否定句"
+    },
+    "source_sha256": "40a17710c126ff8826bb72f53a7b0a258d377c0618ddb6a61cb52a58ba8cce3d",
+    "calls": {
+      "A": {
+        "prompt_sha256": "e50b190ee90b736d373670f4836f8d87b5fe1aa88679f4b8bf214508d3bc8db8",
+        "output": "7.7.1.3 BSG规则7.3：区分肯定句和否定句。",
+        "input_tokens": 59,
+        "output_tokens": 22,
+        "latency_s": 6.458,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "650a3a7122a6b309ef6d444c219f638c90a46a200bcc5aee8f26d0714e9d6b0d",
+        "output": "必须保留的术语、条件和编号：BSG Rule 7.3；affirmative and negative sentences  \n译文：7.7.1.3 BSG规则7.3：区分肯定句和否定句。",
+        "input_tokens": 68,
+        "output_tokens": 49,
+        "latency_s": 13.3796,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "e50b190ee90b736d373670f4836f8d87b5fe1aa88679f4b8bf214508d3bc8db8",
+          "output": "7.7.1.3 BSG规则7.3：区分肯定句和否定句。",
+          "input_tokens": 59,
+          "output_tokens": 22,
+          "latency_s": 6.548,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "e50b190ee90b736d373670f4836f8d87b5fe1aa88679f4b8bf214508d3bc8db8",
+          "output": "7.7.1.3 BSG规则7.3：区分肯定句和否定句。",
+          "input_tokens": 59,
+          "output_tokens": 22,
+          "latency_s": 6.7359,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "e50b190ee90b736d373670f4836f8d87b5fe1aa88679f4b8bf214508d3bc8db8",
+          "output": "7.7.1.3 BSG规则7.3：区分肯定句和否定句。",
+          "input_tokens": 59,
+          "output_tokens": 22,
+          "latency_s": 6.8188,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "6118f4eb9ecbded1a57908e50a6a43a01d2603c101a6ec399fd7b5bf87c576dd",
+        "output": "1",
+        "input_tokens": 138,
+        "output_tokens": 2,
+        "latency_s": 3.2642,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "7.7.1.3 BSG规则7.3：区分肯定句和否定句。",
+      "B": "7.7.1.3 BSG规则7.3：区分肯定句和否定句。",
+      "pool": [
+        "7.7.1.3 BSG规则7.3：区分肯定句和否定句。",
+        "7.7.1.3 BSG规则7.3：区分肯定句和否定句。",
+        "7.7.1.3 BSG规则7.3：区分肯定句和否定句。"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "selection": {
+      "C": 1,
+      "D": 1,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 59,
+        "output_tokens": 22,
+        "latency_s": 6.458
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 68,
+        "output_tokens": 49,
+        "latency_s": 13.3796
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 177,
+        "output_tokens": 66,
+        "latency_s": 20.1027
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 315,
+        "output_tokens": 68,
+        "latency_s": 23.3669
+      }
+    },
+    "correct": {
+      "A": true,
+      "B": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "C": true,
+      "D": true
+    },
+    "covered": true,
+    "failed_requirements": {}
+  },
+  {
+    "case": {
+      "id": "T02",
+      "row": "C:751",
+      "checks": "保留标签<Etymology>且其用途为词源信息"
+    },
+    "source_sha256": "fc7fe40cc7f094fbaef59e195c0094758800e2fd7d71e5a96c01a1e69650dd40",
+    "calls": {
+      "A": {
+        "prompt_sha256": "79f83645e3ce8fbe04636ef92e748c2f5851403481906e8845fe50521ab3342b",
+        "output": "— <词源> 用于词源方面；",
+        "input_tokens": 48,
+        "output_tokens": 12,
+        "latency_s": 3.8221,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "5c9ad73c1c27a05fbd023c290eadf9a4847168bd6f662177c4cc054262d50a09",
+        "output": "术语：Etymology；条件：保留原词；编号：无\n译文：— <词源> 用于词源方面；",
+        "input_tokens": 57,
+        "output_tokens": 30,
+        "latency_s": 8.193,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "79f83645e3ce8fbe04636ef92e748c2f5851403481906e8845fe50521ab3342b",
+          "output": "— <词源> 用于词源方面；",
+          "input_tokens": 48,
+          "output_tokens": 12,
+          "latency_s": 3.8626,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "79f83645e3ce8fbe04636ef92e748c2f5851403481906e8845fe50521ab3342b",
+          "output": "— <词源> 用于词源方面；",
+          "input_tokens": 48,
+          "output_tokens": 12,
+          "latency_s": 3.988,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "79f83645e3ce8fbe04636ef92e748c2f5851403481906e8845fe50521ab3342b",
+          "output": "— <词源> 用于词源方面的内容；",
+          "input_tokens": 48,
+          "output_tokens": 13,
+          "latency_s": 4.1586,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "f8f45e6a49f45f11d621d31fab2194253384003d3e912c9f23f1a6509e58ca29",
+        "output": "2",
+        "input_tokens": 98,
+        "output_tokens": 2,
+        "latency_s": 2.3575,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "— <词源> 用于词源方面；",
+      "B": "— <词源> 用于词源方面；",
+      "pool": [
+        "— <词源> 用于词源方面；",
+        "— <词源> 用于词源方面；",
+        "— <词源> 用于词源方面的内容；"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "selection": {
+      "C": 1,
+      "D": 2,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 48,
+        "output_tokens": 12,
+        "latency_s": 3.8221
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 57,
+        "output_tokens": 30,
+        "latency_s": 8.193
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 144,
+        "output_tokens": 37,
+        "latency_s": 12.0092
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 242,
+        "output_tokens": 39,
+        "latency_s": 14.3667
+      }
+    },
+    "correct": {
+      "A": false,
+      "B": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "C": false,
+      "D": false
+    },
+    "covered": false,
+    "failed_requirements": {
+      "A": "将英文标签 <Etymology> 改成 <词源>，破坏了标准文档标签",
+      "B": "将英文标签 <Etymology> 改成 <词源>，破坏了标准文档标签",
+      "1": "将英文标签 <Etymology> 改成 <词源>，破坏了标准文档标签",
+      "2": "将英文标签 <Etymology> 改成 <词源>，破坏了标准文档标签",
+      "3": "将英文标签 <Etymology> 改成 <词源>，破坏了标准文档标签"
+    }
+  },
+  {
+    "case": {
+      "id": "T03",
+      "row": "C:95",
+      "checks": "句间关系不存在，逻辑不连贯；两层含义均保留"
+    },
+    "source_sha256": "355c51e0d0f4d9242f7fbceefe471dbaec20bb43f2bacda522daf136ffd1b7ff",
+    "calls": {
+      "A": {
+        "prompt_sha256": "4f8272ef17dfb862cb9e9e0964a2d746a87bb9bc7ba339029305f88b3c58c81b",
+        "output": "— 句子之间无关联，即无逻辑流程。",
+        "input_tokens": 53,
+        "output_tokens": 14,
+        "latency_s": 4.3177,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "09eb7cffa750e0168615ab0bcca1b6d0ed0f0b92b636e71454856b2eb7282519",
+        "output": "术语、条件和编号：无  \n译文：句子之间不存在任何关联，即无逻辑流程。",
+        "input_tokens": 62,
+        "output_tokens": 23,
+        "latency_s": 6.4686,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "4f8272ef17dfb862cb9e9e0964a2d746a87bb9bc7ba339029305f88b3c58c81b",
+          "output": "— 句子之间无关联，即无逻辑流程。",
+          "input_tokens": 53,
+          "output_tokens": 14,
+          "latency_s": 4.2689,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "4f8272ef17dfb862cb9e9e0964a2d746a87bb9bc7ba339029305f88b3c58c81b",
+          "output": "— 句子之间不存在关联，即无逻辑流程。",
+          "input_tokens": 53,
+          "output_tokens": 14,
+          "latency_s": 4.3631,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "4f8272ef17dfb862cb9e9e0964a2d746a87bb9bc7ba339029305f88b3c58c81b",
+          "output": "— 句子之间不存在关联，即无逻辑流程。",
+          "input_tokens": 53,
+          "output_tokens": 14,
+          "latency_s": 4.2909,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "4dc20acd019ab3fc8fc6b3a41c6518ecd2ea0fda230cf713e7aab6024013ac07",
+        "output": "2",
+        "input_tokens": 108,
+        "output_tokens": 2,
+        "latency_s": 2.4784,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "— 句子之间无关联，即无逻辑流程。",
+      "B": "句子之间不存在任何关联，即无逻辑流程。",
+      "pool": [
+        "— 句子之间无关联，即无逻辑流程。",
+        "— 句子之间不存在关联，即无逻辑流程。",
+        "— 句子之间不存在关联，即无逻辑流程。"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "selection": {
+      "C": 2,
+      "D": 2,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 53,
+        "output_tokens": 14,
+        "latency_s": 4.3177
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 62,
+        "output_tokens": 23,
+        "latency_s": 6.4686
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 159,
+        "output_tokens": 42,
+        "latency_s": 12.9229
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 267,
+        "output_tokens": 44,
+        "latency_s": 15.4013
+      }
+    },
+    "correct": {
+      "A": true,
+      "B": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "C": true,
+      "D": true
+    },
+    "covered": true,
+    "failed_requirements": {}
+  },
+  {
+    "case": {
+      "id": "T04",
+      "row": "E:2",
+      "reference": "C:1007",
+      "checks": "保留理论与应用，不误作应用程序，也不擅自增添实践之类的内容"
+    },
+    "source_sha256": "b4b1426158ca502b349059f0f440e28d54f42ded764fe935176339ec569e118b",
+    "calls": {
+      "A": {
+        "prompt_sha256": "e206266516481a99f749b4c5c71ae326abd88ce2034249b2864181fe4803ff8b",
+        "output": "理论与应用",
+        "input_tokens": 40,
+        "output_tokens": 4,
+        "latency_s": 1.777,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "7acb3ec141847b8e751fb1070be63d045ce689bb027ccc1dd7970fcd2b3beaec",
+        "output": "必须保留的术语、条件和编号：Theory and application  \n译文：理论与应用",
+        "input_tokens": 49,
+        "output_tokens": 20,
+        "latency_s": 5.6122,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "e206266516481a99f749b4c5c71ae326abd88ce2034249b2864181fe4803ff8b",
+          "output": "理论与应用",
+          "input_tokens": 40,
+          "output_tokens": 4,
+          "latency_s": 1.8648,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "e206266516481a99f749b4c5c71ae326abd88ce2034249b2864181fe4803ff8b",
+          "output": "理论与应用",
+          "input_tokens": 40,
+          "output_tokens": 4,
+          "latency_s": 1.8213,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "e206266516481a99f749b4c5c71ae326abd88ce2034249b2864181fe4803ff8b",
+          "output": "理论与应用",
+          "input_tokens": 40,
+          "output_tokens": 4,
+          "latency_s": 1.8267,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "5741af048f35fb634d697f87ea4c9fa8e32342c8b9f83057e83ea7a5077fde85",
+        "output": "1",
+        "input_tokens": 68,
+        "output_tokens": 2,
+        "latency_s": 1.8559,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "理论与应用",
+      "B": "理论与应用",
+      "pool": [
+        "理论与应用",
+        "理论与应用",
+        "理论与应用"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "selection": {
+      "C": 1,
+      "D": 1,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 40,
+        "output_tokens": 4,
+        "latency_s": 1.777
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 49,
+        "output_tokens": 20,
+        "latency_s": 5.6122
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 120,
+        "output_tokens": 12,
+        "latency_s": 5.5128
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 188,
+        "output_tokens": 14,
+        "latency_s": 7.3687
+      }
+    },
+    "correct": {
+      "A": true,
+      "B": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "C": true,
+      "D": true
+    },
+    "covered": true,
+    "failed_requirements": {}
+  },
+  {
+    "case": {
+      "id": "T05",
+      "row": "E:74",
+      "reference": "C:280",
+      "checks": "保留注记、不同层级使用不同样式以及体现文档结构，样式不译成行文风格"
+    },
+    "source_sha256": "81298525167779c6fd6da9a0ffba57d88d34480c94979a9c5514aa84204f157a",
+    "calls": {
+      "A": {
+        "prompt_sha256": "cd4e16cab6435646cb504d31407257e409bbdd483e8b2c1c358484f786f64d04",
+        "output": "注意 文档的结构可以通过为每个层次应用不同的样式来推断。",
+        "input_tokens": 54,
+        "output_tokens": 17,
+        "latency_s": 5.0505,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "73707cb9032101654615795f5926f6b7f131baba39804c9725b104e8df0e0806",
+        "output": "术语、条件和编号：无特殊保留项  \n译文：注意：通过为每个层次应用不同的样式，可以推断出文档的结构。",
+        "input_tokens": 63,
+        "output_tokens": 33,
+        "latency_s": 9.1266,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "cd4e16cab6435646cb504d31407257e409bbdd483e8b2c1c358484f786f64d04",
+          "output": "注意 文档的结构可以通过为每个层次应用不同的样式来推断。",
+          "input_tokens": 54,
+          "output_tokens": 17,
+          "latency_s": 5.2209,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "cd4e16cab6435646cb504d31407257e409bbdd483e8b2c1c358484f786f64d04",
+          "output": "注意 通过为每个层次应用不同的样式，可以推断出文档的结构。",
+          "input_tokens": 54,
+          "output_tokens": 19,
+          "latency_s": 5.5282,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "cd4e16cab6435646cb504d31407257e409bbdd483e8b2c1c358484f786f64d04",
+          "output": "注意 文档的结构可以通过为每个层次应用不同的样式来推断。",
+          "input_tokens": 54,
+          "output_tokens": 17,
+          "latency_s": 4.9839,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "2d1a55b677ef0aee2f9ff2f543290e6e7aa13c43012e1382dd7511defffdefdc",
+        "output": "3",
+        "input_tokens": 120,
+        "output_tokens": 2,
+        "latency_s": 2.6048,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "注意 文档的结构可以通过为每个层次应用不同的样式来推断。",
+      "B": "注意：通过为每个层次应用不同的样式，可以推断出文档的结构。",
+      "pool": [
+        "注意 文档的结构可以通过为每个层次应用不同的样式来推断。",
+        "注意 通过为每个层次应用不同的样式，可以推断出文档的结构。",
+        "注意 文档的结构可以通过为每个层次应用不同的样式来推断。"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1,
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "selection": {
+      "C": 1,
+      "D": 3,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 54,
+        "output_tokens": 17,
+        "latency_s": 5.0505
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 63,
+        "output_tokens": 33,
+        "latency_s": 9.1266
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 162,
+        "output_tokens": 53,
+        "latency_s": 15.733
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 282,
+        "output_tokens": 55,
+        "latency_s": 18.3378
+      }
+    },
+    "correct": {
+      "A": true,
+      "B": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "C": true,
+      "D": true
+    },
+    "covered": true,
+    "failed_requirements": {}
+  },
+  {
+    "case": {
+      "id": "T06",
+      "row": "E:399",
+      "reference": "C:1440",
+      "checks": "number与case分别为语法的数和格，保留复数、与格两例"
+    },
+    "source_sha256": "8937eccd4ef86c2d03ae5b6dd7147f64c50f7fd992fab3aeaa4688050e0c41f4",
+    "calls": {
+      "A": {
+        "prompt_sha256": "26ecff0c17c63d2e1bca6fafd9a64ad60a9c661027b9857373b97b49ee1c6015",
+        "output": "数量或格（复数、宾格等）错误",
+        "input_tokens": 49,
+        "output_tokens": 13,
+        "latency_s": 4.1169,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "1dd49fc1f2d302546e8cbb7fd6eb6f2508cf6fadbdb6af2881e54f391adb0150",
+        "output": "必须保留的术语、条件和编号：number, case（复数、宾格等）  \n译文：不正确的数或格（复数、宾格等）",
+        "input_tokens": 58,
+        "output_tokens": 38,
+        "latency_s": 9.9868,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "26ecff0c17c63d2e1bca6fafd9a64ad60a9c661027b9857373b97b49ee1c6015",
+          "output": "数量或格（复数、与格等）错误",
+          "input_tokens": 49,
+          "output_tokens": 13,
+          "latency_s": 3.9802,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "26ecff0c17c63d2e1bca6fafd9a64ad60a9c661027b9857373b97b49ee1c6015",
+          "output": "数量或格（复数、宾格等）错误",
+          "input_tokens": 49,
+          "output_tokens": 13,
+          "latency_s": 3.9878,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "26ecff0c17c63d2e1bca6fafd9a64ad60a9c661027b9857373b97b49ee1c6015",
+          "output": "错误的数量或格（复数、宾格等）",
+          "input_tokens": 49,
+          "output_tokens": 13,
+          "latency_s": 4.0923,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "489d5923677478d1022160378d34f80f280fceb8e3c7f4f0f071cc29116b6b2d",
+        "output": "2",
+        "input_tokens": 103,
+        "output_tokens": 2,
+        "latency_s": 2.411,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "数量或格（复数、宾格等）错误",
+      "B": "不正确的数或格（复数、宾格等）",
+      "pool": [
+        "数量或格（复数、与格等）错误",
+        "数量或格（复数、宾格等）错误",
+        "错误的数量或格（复数、宾格等）"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "selection": {
+      "C": 1,
+      "D": 2,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 49,
+        "output_tokens": 13,
+        "latency_s": 4.1169
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 58,
+        "output_tokens": 38,
+        "latency_s": 9.9868
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 147,
+        "output_tokens": 39,
+        "latency_s": 12.0603
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 250,
+        "output_tokens": 41,
+        "latency_s": 14.4713
+      }
+    },
+    "correct": {
+      "A": false,
+      "B": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "C": false,
+      "D": false
+    },
+    "covered": false,
+    "failed_requirements": {
+      "A": "把语法的数写成数量，并将 dative 误作宾格",
+      "B": "将 dative 误作宾格",
+      "1": "将语法的数误作数量",
+      "2": "把语法的数写成数量，并将 dative 误作宾格",
+      "3": "把语法的数写成数量，并将 dative 误作宾格"
+    }
+  },
+  {
+    "case": {
+      "id": "T07",
+      "row": "P:40",
+      "reference": "C:1577",
+      "checks": "保留图A.4、条形图、地区及相对计划值(PL)的差异"
+    },
+    "source_sha256": "6988660bc83e599b28d9f9edf19f7f94c466a7435d286eb7583762ca31541c16",
+    "calls": {
+      "A": {
+        "prompt_sha256": "d66657b172c78d546dbc76023f7695c01b2550a59829c77be8de82b3674c41fe",
+        "output": "图A.4 — 比较各区域及其方差与计划（PL）的条形图",
+        "input_tokens": 53,
+        "output_tokens": 24,
+        "latency_s": 6.5124,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "480ed255d23d9bf44583ec1b52f7b0bfef3f531f75d37ceb24cdf46a7fbca2de",
+        "output": "必须保留的术语、条件和编号：Figure A.4 — Bars comparing regions and their variance against plan (PL)  \n译文：图A.4 — 比较各区域及其与计划值（PL）偏差的条形图",
+        "input_tokens": 62,
+        "output_tokens": 53,
+        "latency_s": 13.2298,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "d66657b172c78d546dbc76023f7695c01b2550a59829c77be8de82b3674c41fe",
+          "output": "图A.4 — 比较各区域及其方差与计划（PL）的条形图",
+          "input_tokens": 53,
+          "output_tokens": 24,
+          "latency_s": 6.7444,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "d66657b172c78d546dbc76023f7695c01b2550a59829c77be8de82b3674c41fe",
+          "output": "图A.4 — 比较各区域及其方差与计划（PL）的条形图",
+          "input_tokens": 53,
+          "output_tokens": 24,
+          "latency_s": 6.4806,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "d66657b172c78d546dbc76023f7695c01b2550a59829c77be8de82b3674c41fe",
+          "output": "图A.4 — 比较各区域及其方差与计划（PL）的条形图",
+          "input_tokens": 53,
+          "output_tokens": 24,
+          "latency_s": 6.8411,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "9e44384766ef594945fca74a53588929daff76f5dd73458385c836fc10c7f5f3",
+        "output": "1",
+        "input_tokens": 140,
+        "output_tokens": 2,
+        "latency_s": 3.0421,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "图A.4 — 比较各区域及其方差与计划（PL）的条形图",
+      "B": "图A.4 — 比较各区域及其与计划值（PL）偏差的条形图",
+      "pool": [
+        "图A.4 — 比较各区域及其方差与计划（PL）的条形图",
+        "图A.4 — 比较各区域及其方差与计划（PL）的条形图",
+        "图A.4 — 比较各区域及其方差与计划（PL）的条形图"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "selection": {
+      "C": 1,
+      "D": 1,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 53,
+        "output_tokens": 24,
+        "latency_s": 6.5124
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 62,
+        "output_tokens": 53,
+        "latency_s": 13.2298
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 159,
+        "output_tokens": 72,
+        "latency_s": 20.0661
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 299,
+        "output_tokens": 74,
+        "latency_s": 23.1082
+      }
+    },
+    "correct": {
+      "A": false,
+      "B": true,
+      "1": false,
+      "2": false,
+      "3": false,
+      "C": false,
+      "D": false
+    },
+    "covered": false,
+    "failed_requirements": {
+      "A": "将相对计划的偏差改写成方差与计划之间的比较",
+      "1": "将相对计划的偏差改写成方差与计划之间的比较",
+      "2": "将相对计划的偏差改写成方差与计划之间的比较",
+      "3": "将相对计划的偏差改写成方差与计划之间的比较"
+    }
+  },
+  {
+    "case": {
+      "id": "T08",
+      "row": "P:22",
+      "reference": "C:1559",
+      "checks": "条件为接收者同意S实施行动，角色、动作和条件关系正确；可保留片段形式"
+    },
+    "source_sha256": "2f1d6d21d60cf26828c3686c31666307c6560af2238dd7449150a1660e422f35",
+    "calls": {
+      "A": {
+        "prompt_sha256": "aed3da9d081b1e5426312cc0a2a765033cb2130fc608bf74aeccb019076a6f7d",
+        "output": "以收件人同意S如此行事为条件。",
+        "input_tokens": 51,
+        "output_tokens": 12,
+        "latency_s": 3.7894,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "5cd482fe30bba7cbf85f9605c8e0d81a7264903113f6aa03a7ab74082e6c5b41",
+        "output": "必须保留的术语、条件和编号：addressee、consent、S  \n译文：以收件人同意S为之为条件。",
+        "input_tokens": 60,
+        "output_tokens": 32,
+        "latency_s": 8.5099,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "aed3da9d081b1e5426312cc0a2a765033cb2130fc608bf74aeccb019076a6f7d",
+          "output": "以收件人同意S如此行事为条件。",
+          "input_tokens": 51,
+          "output_tokens": 12,
+          "latency_s": 3.8785,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "aed3da9d081b1e5426312cc0a2a765033cb2130fc608bf74aeccb019076a6f7d",
+          "output": "在收件人同意的情况下，S 应如此行事。",
+          "input_tokens": 51,
+          "output_tokens": 14,
+          "latency_s": 4.3352,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "aed3da9d081b1e5426312cc0a2a765033cb2130fc608bf74aeccb019076a6f7d",
+          "output": "以收件人同意S如此行事为前提。",
+          "input_tokens": 51,
+          "output_tokens": 12,
+          "latency_s": 3.8664,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "39c2f0fbcf49bdfbdaed51f7bfbed0b0e83e12201df598c01a14accf699a2085",
+        "output": "3",
+        "input_tokens": 102,
+        "output_tokens": 2,
+        "latency_s": 2.588,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "以收件人同意S如此行事为条件。",
+      "B": "以收件人同意S为之为条件。",
+      "pool": [
+        "以收件人同意S如此行事为条件。",
+        "在收件人同意的情况下，S 应如此行事。",
+        "以收件人同意S如此行事为前提。"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "selection": {
+      "C": 1,
+      "D": 3,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 51,
+        "output_tokens": 12,
+        "latency_s": 3.7894
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 60,
+        "output_tokens": 32,
+        "latency_s": 8.5099
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 153,
+        "output_tokens": 38,
+        "latency_s": 12.0801
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 255,
+        "output_tokens": 40,
+        "latency_s": 14.6681
+      }
+    },
+    "correct": {
+      "A": true,
+      "B": true,
+      "1": true,
+      "2": false,
+      "3": true,
+      "C": true,
+      "D": true
+    },
+    "covered": true,
+    "failed_requirements": {
+      "2": "把接收者同意这一前提改写成 S 应采取行动的指令"
+    }
+  }
+]

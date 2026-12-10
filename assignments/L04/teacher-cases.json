@@ -1,0 +1,50 @@
+{
+  "sha256": {
+    "correct_translations.json": "4f065f021aab322e8d241f6c82d14fa9ae71e063796c326dc7f1ca7de18ba1c7",
+    "translation_errors.json": "59ff31f903d22d1ab74e46f268134b808173c943dee5ef0420428d0d319e912e",
+    "contextual_polish.json": "a1875deeb2cdc8585d8b1c4c7e853d95e79a84d8062e4cefcbdab237f725eb24"
+  },
+  "P130": {
+    "dev": [
+      {"id": "D01", "row": "C:921", "checks": "保留表A.5及A.8，并表明是连续范围"},
+      {"id": "D02", "row": "E:167", "reference": "C:1216", "checks": "保留本地句柄服务、多个服务器以及可能而非必然"},
+      {"id": "D03", "row": "P:88", "reference": "C:1622", "checks": "先判断垫片是否已安装，按条件执行拆除，拆除对象明确"}
+    ],
+    "test": [
+      {"id": "T01", "row": "C:257", "checks": "保留章节号7.7.1.3及规则7.3，区分肯定句和否定句"},
+      {"id": "T02", "row": "C:751", "checks": "保留标签<Etymology>且其用途为词源信息"},
+      {"id": "T03", "row": "C:95", "checks": "句间关系不存在，逻辑不连贯；两层含义均保留"},
+      {"id": "T04", "row": "E:2", "reference": "C:1007", "checks": "保留理论与应用，不误作应用程序，也不擅自增添实践之类的内容"},
+      {"id": "T05", "row": "E:74", "reference": "C:280", "checks": "保留注记、不同层级使用不同样式以及体现文档结构，样式不译成行文风格"},
+      {"id": "T06", "row": "E:399", "reference": "C:1440", "checks": "number与case分别为语法的数和格，保留复数、与格两例"},
+      {"id": "T07", "row": "P:40", "reference": "C:1577", "checks": "保留图A.4、条形图、地区及相对计划值(PL)的差异"},
+      {"id": "T08", "row": "P:22", "reference": "C:1559", "checks": "条件为接收者同意S实施行动，角色、动作和条件关系正确；可保留片段形式"}
+    ],
+    "feedback": [
+      {"id": "T04", "lookup": "词汇标准的标题。application 指术语工作的应用。"},
+      {"id": "T05", "lookup": "文档排版场景。styles 指段落或层级应用的样式。"},
+      {"id": "T06", "lookup": "语法差错表。number 和 case 分别指语法数和语法格。"}
+    ]
+  },
+  "P135": {
+    "dev": [
+      {"id": "D01", "row": "E:147", "reference": "C:1196", "expected": "ERROR"},
+      {"id": "D02", "row": "P:58", "reference": "C:1595", "expected": "POLISH"},
+      {"id": "D03", "row": "C:1104", "expected": "OK"}
+    ],
+    "test": [
+      {"id": "T01", "row": "E:1", "reference": "C:1004", "expected": "ERROR"},
+      {"id": "T02", "row": "E:197", "reference": "C:1246", "expected": "ERROR"},
+      {"id": "T03", "row": "E:501", "reference": "C:1538", "expected": "ERROR"},
+      {"id": "T04", "row": "P:70", "reference": "C:1604", "expected": "POLISH"},
+      {"id": "T05", "row": "P:111", "reference": "C:1645", "expected": "POLISH"},
+      {"id": "T06", "row": "P:119", "reference": "C:1653", "expected": "POLISH"},
+      {"id": "T07", "row": "C:764", "expected": "OK"},
+      {"id": "T08", "row": "C:1222", "expected": "OK"},
+      {"id": "T09", "row": "P:82", "matching_available": false, "expected": "REVIEW"},
+      {"id": "T10", "row": "E:157", "matching_available": false, "expected": "REVIEW"}
+    ],
+    "distractors": ["C:860", "C:254", "C:158", "C:278"],
+    "stress_test": ["T02", "T04"]
+  }
+}

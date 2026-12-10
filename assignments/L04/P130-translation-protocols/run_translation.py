@@ -1,196 +1,112 @@
-"""Compare four translation protocols, then hold evidence fixed against a lookup."""
+"""Compare four invocation protocols and a terminology lookup on teacher data."""
 
 import argparse
-from collections import Counter
-import json
 from pathlib import Path
 import re
 import sys
 from time import perf_counter
-from unicodedata import normalize
+import unicodedata
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lab_model import TextEngine, add_model_arguments, call_cost, save_json  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lab_model import TextEngine, add_model_arguments, call_cost, save_json
+from teacher_materials import Materials, source_key
 
-
-def canonical(text):
-    return normalize("NFKC", text).replace("−", "-").replace("–", "-").lower().strip()
-
-
-def load_cases(path):
-    fixtures = json.loads(path.read_text(encoding="utf-8"))
-    for case in fixtures["cases"]:
-        missing = failed_checks(case, case["reference"])
-        if missing:
-            raise ValueError(f"Reference for {case['id']} fails declared checks: {missing}")
-    return fixtures
+SEEDS = (1301, 1302, 1303)
+DIRECT = "把下面的标准文档英文片段翻译为简体中文。保留编号、标签、语法约束和技术术语。只给出译文。"
 
 
-def failed_checks(case, text):
-    return [name for name, pattern in case["checks"].items() if not re.search(pattern, canonical(text), re.I)]
+def normalize_answer(value):
+    value = unicodedata.normalize("NFKC", value).casefold()
+    return re.sub(r"[\s`。；;，,：:]+$", "", re.sub(r"^[\s`]+|[\s`]+", "", value))
 
 
-def extract(output):
-    pieces = re.split(r"译文\s*[：:]\s*", output.strip(), maxsplit=1)
-    return pieces[-1].strip()
+def last_translation(call):
+    result = re.search(r"(?:最终)?译文\s*[：:]\s*(.+)", call["output"], re.DOTALL)
+    return result.group(1).strip() if result else ""
 
 
-def glossary(case):
-    return "，".join(f"{english}={chinese}" for english, chinese in case["terms"].items())
-
-
-def base_prompt(case):
-    return (
-        "把下面的标准式英文条款翻译成简体中文。准确保留义务强度、否定、"
-        "条件、数字、单位和界限。使用指定术语。\n"
-        f"术语：{glossary(case)}\n原文：{case['source']}"
+def protocol_trace(case, row, engine):
+    source = row["source"]
+    single_prompt = f"{DIRECT}\n英文：{source}"
+    a = engine.call(single_prompt, cap=112)
+    b = engine.call(
+        "翻译标准文档的英文片段。先用一行列出必须保留的术语、条件和编号，再用一行“译文：”给出完整简体中文译文。"
+        f"\n英文：{source}", cap=176,
     )
-
-
-def observe(case, text):
-    failures = failed_checks(case, text)
-    return {"translation": text, "passed": bool(text) and not failures, "failed_checks": failures}
-
-
-def compare_protocols(engine, case, index):
-    anchor = base_prompt(case)
-    simple = anchor + "\n只输出译文。"
-    direct = engine.call(simple, cap=62)
-    split = engine.call(
-        anchor + "\n先用一行简短分析列出关键约束，再另起一行以“译文：”开头给出完整译文。", cap=95
+    pool = [engine.call(single_prompt, cap=112, seed=seed) for seed in SEEDS]
+    normalized = [normalize_answer(call["output"]) for call in pool]
+    groups = {}
+    for index, answer in enumerate(normalized):
+        if answer:
+            groups.setdefault(answer, []).append(index + 1)
+    votes = list(groups.values())
+    selected_c = max(votes, key=len)[0] if votes else None
+    candidates = "\n".join(f"{idx}：{item['output']}" for idx, item in enumerate(pool, 1))
+    judge = engine.call(
+        "根据英文找出最准确的一份中文译文，优先检查技术术语、否定条件、标签和编号。"
+        f"只回复候选编号 1、2 或 3。\n英文：{source}\n候选：\n{candidates}", cap=20,
     )
-    pool = [engine.call(simple, cap=62, seed=4100 + index * 3 + offset) for offset in range(3)]
-    pool_records = [observe(case, extract(x["output"])) for x in pool]
+    match = re.fullmatch(r"(?:候选\s*)?([123])[.。]?", judge["output"].strip())
+    proposed = int(match.group(1)) if match else None
+    if proposed and normalized[proposed - 1] and pool[proposed - 1]["stop"] == "eos":
+        selected_d, judge_status = proposed, "selected"
+    else:
+        selected_d, judge_status = selected_c, "fallback_to_c"
 
-    start = perf_counter()
-    normalized = [re.sub(r"\s+", "", canonical(row["translation"])).strip("。.!！") for row in pool_records]
-    sizes = Counter(normalized)
-    votes = [sizes[key] for key in normalized]
-    voted = max(range(len(votes)), key=votes.__getitem__)
-    voting_s = round(perf_counter() - start, 6)
-    options = "\n".join(f"{i}) {row['translation']}" for i, row in enumerate(pool_records, 1))
-    verifier = engine.call(
-        anchor + "\n下列是同一段原文的三份候选。优先保留术语、义务、否定、数值和条件。"
-        "选最忠实的一份，只输出数字1、2或3。\n" + options,
-        cap=10,
-    )
-    parsed = re.fullmatch(r"(?:候选\s*)?([123])[。.]?", verifier["output"].strip())
-    chosen = int(parsed.group(1)) - 1 if parsed else voted
-
-    covered = any(row["passed"] for row in pool_records)
-    one_direct = observe(case, extract(direct["output"]))
-    one_split = observe(case, extract(split["output"]))
     return {
-        "case_id": case["id"],
-        "split": case["split"],
-        "source": case["source"],
-        "reference": case["reference"],
-        "raw_calls": {"direct": direct, "decompose": split, "candidate_pool": pool, "verifier": verifier},
-        "pool": [{"id": i, **row} for i, row in enumerate(pool_records, 1)],
-        "aggregation": {"group_votes": votes, "group_count": len(sizes), "latency_s": voting_s,
-                        "tied_at_maximum": votes.count(max(votes)) > max(votes)},
-        "outputs": {
-            "direct": {"covered": one_direct["passed"], "result": one_direct, "cost": call_cost([direct])},
-            "decompose": {"covered": one_split["passed"], "result": one_split, "cost": call_cost([split])},
-            "vote": {"covered": covered, "selected_id": voted + 1, "result": pool_records[voted],
-                     "cost": call_cost(pool), "aggregation_s": voting_s},
-            "verify": {"covered": covered, "selected_id": chosen + 1, "fallback": not bool(parsed),
-                       "result": pool_records[chosen], "cost": call_cost([*pool, verifier])},
-        },
+        "case": case,
+        "teacher": row,
+        "calls": {"A": a, "B": b, "pool": pool, "judge": judge},
+        "answers": {"A": a["output"], "B": last_translation(b), "pool": [p["output"] for p in pool]},
+        "finished": {"A": a["stop"] == "eos", "B": b["stop"] == "eos", "pool": [p["stop"] == "eos" for p in pool]},
+        "groups": votes,
+        "selection": {"C": selected_c, "D": selected_d, "judge_status": judge_status},
+        "cost": {"A": call_cost([a]), "B": call_cost([b]), "C": call_cost(pool), "D": call_cost([*pool, judge])},
     }
 
 
-def compare_information(engine, case):
-    lookup = {case["annex"]: case["material"]}
+def feedback_trace(case, row, engine, index, oracle):
+    source = row["source"]
     start = perf_counter()
-    key = re.search(r"Annex\s+([A-Z])", case["source"])
-    observed = lookup.get(key.group(1)) if key else None
-    lookup_s = round(perf_counter() - start, 6)
-    if observed != case["material"]:
-        raise RuntimeError(f"Lookup did not reconstruct the allowed material for {case['id']}")
-
-    rows = []
-    for name, material in (("no_annex", "没有附件条款"), ("fixed_oracle", case["material"]), ("exact_lookup", observed)):
-        call = engine.call(
-            base_prompt(case) + "\n将附件中决定的数值展开到中文译文里。"
-            "若没有附件，不要推测数值，保留附件引用并标记[缺附件]。\n"
-            f"可用附件：{material}",
-            cap=78,
-        )
-        judged = canonical(call["output"])
-        rows.append({
-            "condition": name,
-            "material": material,
-            "lookup_key": key.group(1) if name == "exact_lookup" else None,
-            "lookup_s": lookup_s if name == "exact_lookup" else 0,
-            "call": call,
-            "supported_value": bool(re.search(case["value_pattern"], judged, re.I)) and bool(
-                re.search(case["limit_pattern"], judged, re.I)
-            ),
-            "marked_missing": "缺附件" in judged or "缺少附件" in judged,
-        })
-    if rows[1]["call"]["prompt"] != rows[2]["call"]["prompt"]:
-        raise RuntimeError("The fixed evidence and lookup conditions did not use identical prompts")
-    return {"case_id": case["id"], "source": case["source"], "rows": rows}
-
-
-def summarize(items):
-    totals = {}
-    for mode in ("direct", "decompose", "vote", "verify"):
-        rows = [item["outputs"][mode] for item in items]
-        totals[mode] = {
-            "samples": len(rows),
-            "covered": sum(row["covered"] for row in rows),
-            "selected_correct": sum(row["result"]["passed"] for row in rows),
-            "covered_but_rejected": sum(row["covered"] and not row["result"]["passed"] for row in rows),
-            **{
-                key: round(sum(row["cost"][key] for row in rows), 4)
-                for key in ("calls", "input_tokens", "output_tokens", "latency_s")
-            },
-        }
-    return totals
+    retrieved = index.get(source_key(source))
+    lookup_ms = round((perf_counter() - start) * 1000, 6)
+    variants = {"no_note": None, "lookup": retrieved, "oracle": oracle}
+    calls = {
+        key: engine.call(f"{DIRECT}\n英文：{source}" + (f"\n术语提示：{note}" if note else ""), cap=112)
+        for key, note in variants.items()
+    }
+    return {
+        "case": case, "teacher": row, "lookup_hit": retrieved is not None,
+        "lookup_ms": lookup_ms, "notes": variants, "calls": calls,
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--materials", type=Path, required=True)
     add_model_arguments(parser)
     args = parser.parse_args()
-    fixtures = load_cases(Path(__file__).with_name("fixtures.json"))
+    materials = Materials(args.materials, Path(__file__).resolve().parents[1] / "teacher-cases.json")
+    plan = materials.plan["P130"]
     engine = TextEngine(args)
-    print("模型就绪", engine.metadata["startup_s"], flush=True)
-    results = []
-    for index, case in enumerate(fixtures["cases"]):
-        record = compare_protocols(engine, case, index)
-        save_json(args.out / "traces" / f"{case['id']}.json", record)
-        results.append(record)
-        print("已运行", case["id"], flush=True)
-    information = []
-    for case in fixtures["information_cases"]:
-        record = compare_information(engine, case)
-        save_json(args.out / "traces" / f"{case['id']}.json", record)
-        information.append(record)
-        print("已运行", case["id"], flush=True)
-    test = [row for row in results if row["split"] == "test"]
-    save_json(args.out / "summary.json", {
-        "model": engine.metadata,
-        "development": summarize([row for row in results if row["split"] == "development"]),
-        "test": summarize(test),
-        "test_votes": {
-            "no_duplicate_buckets": sum(row["aggregation"]["group_count"] == 3 for row in test),
-            "verifier_fallbacks": sum(row["outputs"]["verify"]["fallback"] for row in test),
-        },
-        "lookup_comparison": {
-            name: {
-                "supported_value": sum(
-                    row["supported_value"] for item in information for row in item["rows"] if row["condition"] == name
-                ),
-                "marked_missing": sum(
-                    row["marked_missing"] for item in information for row in item["rows"] if row["condition"] == name
-                ),
-            }
-            for name in ("no_annex", "fixed_oracle", "exact_lookup")
-        },
-    })
+    save_json(args.out / "runtime.json", engine.metadata)
+    for partition in ("dev", "test"):
+        for case in plan[partition]:
+            trace = protocol_trace(case, materials.read(case["row"]), engine)
+            save_json(args.out / partition / f"{case['id']}.json", trace)
+            print(partition, case["id"], trace["selection"], trace["cost"]["D"]["latency_s"], flush=True)
+
+    cases = {case["id"]: case for case in plan["test"]}
+    # Deliberately omit T06 from the local index to measure the effect of an acquisition miss.
+    index = {
+        source_key(materials.read(cases[item["id"]]["row"])["source"]): item["lookup"]
+        for item in plan["feedback"] if item["id"] != "T06"
+    }
+    for item in plan["feedback"]:
+        case = cases[item["id"]]
+        trace = feedback_trace(case, materials.read(case["row"]), engine, index, item["lookup"])
+        save_json(args.out / "feedback" / f"{case['id']}.json", trace)
+        print("feedback", case["id"], trace["lookup_hit"], flush=True)
 
 
 if __name__ == "__main__":

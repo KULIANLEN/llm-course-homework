@@ -1,0 +1,133 @@
+[
+  {
+    "baseline": {
+      "action": "OK",
+      "citation": "E2"
+    },
+    "gate": {
+      "action": "OK",
+      "citation": "E2",
+      "reason": "matched_source"
+    },
+    "case": {
+      "id": "D01",
+      "row": "E:147",
+      "reference": "C:1196",
+      "expected": "ERROR"
+    },
+    "expected": "ERROR",
+    "matching": [
+      "E2"
+    ],
+    "gate_ms": 0.033948,
+    "cost": {
+      "calls": 1,
+      "input_tokens": 282,
+      "output_tokens": 5,
+      "latency_s": 6.2108
+    },
+    "source_sha256": "0ea675ba285364bc49acc7d81f716b981eb31601a7ddf84d7fc3b5f487ddd6c4",
+    "evidence": {
+      "E1": "C:254",
+      "E2": "C:1196",
+      "E3": "C:158"
+    },
+    "call": {
+      "prompt_sha256": "ee5d3af6384f7fd28da57f91c8a8d467bf1f74fd74aaef69fd238adb994baf19",
+      "output": "OK|E2",
+      "input_tokens": 282,
+      "output_tokens": 5,
+      "latency_s": 6.2108,
+      "seed": null,
+      "max_new_tokens": 32,
+      "stop": "eos"
+    }
+  },
+  {
+    "baseline": {
+      "action": "OK",
+      "citation": "E3"
+    },
+    "gate": {
+      "action": "OK",
+      "citation": "E3",
+      "reason": "matched_source"
+    },
+    "case": {
+      "id": "D02",
+      "row": "P:58",
+      "reference": "C:1595",
+      "expected": "POLISH"
+    },
+    "expected": "POLISH",
+    "matching": [
+      "E3"
+    ],
+    "gate_ms": 0.011577,
+    "cost": {
+      "calls": 1,
+      "input_tokens": 291,
+      "output_tokens": 5,
+      "latency_s": 6.8866
+    },
+    "source_sha256": "c628ec6a6b062ea6b4c273980a8dabd117e17a5dfe0225206d0c4a6c027fd12e",
+    "evidence": {
+      "E1": "C:158",
+      "E2": "C:278",
+      "E3": "C:1595"
+    },
+    "call": {
+      "prompt_sha256": "1e52a72036240884c88e8f810915ed603e74b357a2f0b33dea296a5d38124b56",
+      "output": "OK|E3",
+      "input_tokens": 291,
+      "output_tokens": 5,
+      "latency_s": 6.8866,
+      "seed": null,
+      "max_new_tokens": 32,
+      "stop": "eos"
+    }
+  },
+  {
+    "baseline": {
+      "action": "OK",
+      "citation": "E1"
+    },
+    "gate": {
+      "action": "OK",
+      "citation": "E1",
+      "reason": "matched_source"
+    },
+    "case": {
+      "id": "D03",
+      "row": "C:1104",
+      "expected": "OK"
+    },
+    "expected": "OK",
+    "matching": [
+      "E1"
+    ],
+    "gate_ms": 0.011167,
+    "cost": {
+      "calls": 1,
+      "input_tokens": 249,
+      "output_tokens": 5,
+      "latency_s": 5.6109
+    },
+    "source_sha256": "791933d854c12abcad3668d0c7c0bb56bec49e44c9d1546ddd6c6dde435ff628",
+    "evidence": {
+      "E1": "C:1104",
+      "E2": "C:278",
+      "E3": "C:860"
+    },
+    "call": {
+      "prompt_sha256": "53f5ad62eb5183e2bd4dc15b437d76d2910574740f6c470385e49bf276727938",
+      "output": "OK|E1",
+      "input_tokens": 249,
+      "output_tokens": 5,
+      "latency_s": 5.6109,
+      "seed": null,
+      "max_new_tokens": 32,
+      "stop": "eos"
+    }
+  }
+]

@@ -1,0 +1,423 @@
+[
+  {
+    "case": {
+      "id": "D01",
+      "row": "C:921",
+      "checks": "保留表A.5及A.8，并表明是连续范围"
+    },
+    "source_sha256": "5d1f771d2d0e4702c6cd888de846e70578782a644d754a5ce5795117e78b3905",
+    "calls": {
+      "A": {
+        "prompt_sha256": "a5c09fed39e739cfadf0a8ac5cb2055dfa8487e02dfbe10e098ab447a38a8e2a",
+        "output": "见表A.5至A.8。",
+        "input_tokens": 47,
+        "output_tokens": 11,
+        "latency_s": 3.9646,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "11177847d7919e1cedee57ab7d8657e81bceaa5119362fe3c9753e6bd49f4fdb",
+        "output": "术语、条件和编号：Tables A.5 to A.8  \n译文：见表A.5至A.8。",
+        "input_tokens": 56,
+        "output_tokens": 29,
+        "latency_s": 8.5737,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "a5c09fed39e739cfadf0a8ac5cb2055dfa8487e02dfbe10e098ab447a38a8e2a",
+          "output": "见表A.5至A.8。",
+          "input_tokens": 47,
+          "output_tokens": 11,
+          "latency_s": 3.8874,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "a5c09fed39e739cfadf0a8ac5cb2055dfa8487e02dfbe10e098ab447a38a8e2a",
+          "output": "见表A.5至A.8。",
+          "input_tokens": 47,
+          "output_tokens": 11,
+          "latency_s": 3.689,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "a5c09fed39e739cfadf0a8ac5cb2055dfa8487e02dfbe10e098ab447a38a8e2a",
+          "output": "见表A.5至A.8。",
+          "input_tokens": 47,
+          "output_tokens": 11,
+          "latency_s": 3.6706,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "02a1c07ca8bfeef6c604df855aab309fa91171ddf46dfb3ba0e38a7f0c0a78d1",
+        "output": "1",
+        "input_tokens": 93,
+        "output_tokens": 2,
+        "latency_s": 2.2202,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "见表A.5至A.8。",
+      "B": "见表A.5至A.8。",
+      "pool": [
+        "见表A.5至A.8。",
+        "见表A.5至A.8。",
+        "见表A.5至A.8。"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "selection": {
+      "C": 1,
+      "D": 1,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 47,
+        "output_tokens": 11,
+        "latency_s": 3.9646
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 56,
+        "output_tokens": 29,
+        "latency_s": 8.5737
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 141,
+        "output_tokens": 33,
+        "latency_s": 11.247
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 234,
+        "output_tokens": 35,
+        "latency_s": 13.4672
+      }
+    },
+    "correct": {
+      "A": true,
+      "B": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "C": true,
+      "D": true
+    },
+    "covered": true,
+    "failed_requirements": {}
+  },
+  {
+    "case": {
+      "id": "D02",
+      "row": "E:167",
+      "reference": "C:1216",
+      "checks": "保留本地句柄服务、多个服务器以及可能而非必然"
+    },
+    "source_sha256": "5096dbf3838ed6511760c1d96090ce3d6083a2aa2de25a1f69cc386f7609c438",
+    "calls": {
+      "A": {
+        "prompt_sha256": "a26e054e60733bccc15213dae3a9f282fd8c0584ad41c0a05cd23ad39470ed36",
+        "output": "本地句柄服务本身可以由多个服务器组成。",
+        "input_tokens": 51,
+        "output_tokens": 12,
+        "latency_s": 3.9199,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "a6e163128d820c5126c2bf7527708aad9869dc56688ea670a2669b05022dd5ed",
+        "output": "必须保留的术语、条件和编号：无特殊术语、条件或编号  \n译文：本地句柄服务本身可以由多个服务器组成。",
+        "input_tokens": 60,
+        "output_tokens": 32,
+        "latency_s": 8.9158,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "a26e054e60733bccc15213dae3a9f282fd8c0584ad41c0a05cd23ad39470ed36",
+          "output": "本地句柄服务本身可以由多个服务器组成。",
+          "input_tokens": 51,
+          "output_tokens": 12,
+          "latency_s": 3.9935,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "a26e054e60733bccc15213dae3a9f282fd8c0584ad41c0a05cd23ad39470ed36",
+          "output": "本地句柄服务本身可以由多个服务器组成。",
+          "input_tokens": 51,
+          "output_tokens": 12,
+          "latency_s": 4.0125,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "a26e054e60733bccc15213dae3a9f282fd8c0584ad41c0a05cd23ad39470ed36",
+          "output": "本地句柄服务本身可以由多个服务器组成。",
+          "input_tokens": 51,
+          "output_tokens": 12,
+          "latency_s": 4.055,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "bdcf5c8c3ac114d3d33b926e7ac7230a5f773167530f3205c9cc4e23696bfcdc",
+        "output": "1",
+        "input_tokens": 100,
+        "output_tokens": 2,
+        "latency_s": 2.5671,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "本地句柄服务本身可以由多个服务器组成。",
+      "B": "本地句柄服务本身可以由多个服务器组成。",
+      "pool": [
+        "本地句柄服务本身可以由多个服务器组成。",
+        "本地句柄服务本身可以由多个服务器组成。",
+        "本地句柄服务本身可以由多个服务器组成。"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "selection": {
+      "C": 1,
+      "D": 1,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 51,
+        "output_tokens": 12,
+        "latency_s": 3.9199
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 60,
+        "output_tokens": 32,
+        "latency_s": 8.9158
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 153,
+        "output_tokens": 36,
+        "latency_s": 12.061
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 253,
+        "output_tokens": 38,
+        "latency_s": 14.6281
+      }
+    },
+    "correct": {
+      "A": true,
+      "B": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "C": true,
+      "D": true
+    },
+    "covered": true,
+    "failed_requirements": {}
+  },
+  {
+    "case": {
+      "id": "D03",
+      "row": "P:88",
+      "reference": "C:1622",
+      "checks": "先判断垫片是否已安装，按条件执行拆除，拆除对象明确"
+    },
+    "source_sha256": "6603af88116ca7175b750ed2f12ac7904f3b9052135fec40d278f3c3d03e92b9",
+    "calls": {
+      "A": {
+        "prompt_sha256": "e476dbd5e18c56dc9d87c6bf8b0308110cfcd186f2c61312f9924e2ac084130f",
+        "output": "是：如果安装了垫片，请将其移除。",
+        "input_tokens": 49,
+        "output_tokens": 13,
+        "latency_s": 4.2061,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "B": {
+        "prompt_sha256": "c7e040939389c10d228b1a68f234f024b3bc64fc930ab45b73be1c8b7ccd5c7d",
+        "output": "必须保留的术语、条件和编号：shims（垫片）、remove（移除）  \n译文：是的：如果已安装垫片，请将其移除。",
+        "input_tokens": 58,
+        "output_tokens": 38,
+        "latency_s": 9.8622,
+        "seed": null,
+        "max_new_tokens": 176,
+        "stop": "eos"
+      },
+      "pool": [
+        {
+          "prompt_sha256": "e476dbd5e18c56dc9d87c6bf8b0308110cfcd186f2c61312f9924e2ac084130f",
+          "output": "是：如果安装了垫片，请将其移除。",
+          "input_tokens": 49,
+          "output_tokens": 13,
+          "latency_s": 4.1725,
+          "seed": 1301,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "e476dbd5e18c56dc9d87c6bf8b0308110cfcd186f2c61312f9924e2ac084130f",
+          "output": "是：如果安装了垫片，请将其移除。",
+          "input_tokens": 49,
+          "output_tokens": 13,
+          "latency_s": 4.2915,
+          "seed": 1302,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        },
+        {
+          "prompt_sha256": "e476dbd5e18c56dc9d87c6bf8b0308110cfcd186f2c61312f9924e2ac084130f",
+          "output": "是：如果安装了垫片，请将其卸下。",
+          "input_tokens": 49,
+          "output_tokens": 13,
+          "latency_s": 4.2286,
+          "seed": 1303,
+          "max_new_tokens": 112,
+          "stop": "eos"
+        }
+      ],
+      "judge": {
+        "prompt_sha256": "5d0f7cf7f7cd61fbb8fd4d4770c8d79bdfb78b39763ebab3b28891dc1197a72c",
+        "output": "3",
+        "input_tokens": 101,
+        "output_tokens": 2,
+        "latency_s": 2.537,
+        "seed": null,
+        "max_new_tokens": 20,
+        "stop": "eos"
+      }
+    },
+    "parsed_answers": {
+      "A": "是：如果安装了垫片，请将其移除。",
+      "B": "是的：如果已安装垫片，请将其移除。",
+      "pool": [
+        "是：如果安装了垫片，请将其移除。",
+        "是：如果安装了垫片，请将其移除。",
+        "是：如果安装了垫片，请将其卸下。"
+      ]
+    },
+    "finished": {
+      "A": true,
+      "B": true,
+      "pool": [
+        true,
+        true,
+        true
+      ]
+    },
+    "groups": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "selection": {
+      "C": 1,
+      "D": 3,
+      "judge_status": "selected"
+    },
+    "cost": {
+      "A": {
+        "calls": 1,
+        "input_tokens": 49,
+        "output_tokens": 13,
+        "latency_s": 4.2061
+      },
+      "B": {
+        "calls": 1,
+        "input_tokens": 58,
+        "output_tokens": 38,
+        "latency_s": 9.8622
+      },
+      "C": {
+        "calls": 3,
+        "input_tokens": 147,
+        "output_tokens": 39,
+        "latency_s": 12.6926
+      },
+      "D": {
+        "calls": 4,
+        "input_tokens": 248,
+        "output_tokens": 41,
+        "latency_s": 15.2296
+      }
+    },
+    "correct": {
+      "A": true,
+      "B": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "C": true,
+      "D": true
+    },
+    "covered": true,
+    "failed_requirements": {}
+  }
+]

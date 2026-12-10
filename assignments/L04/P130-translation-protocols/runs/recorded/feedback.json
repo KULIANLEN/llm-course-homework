@@ -1,0 +1,168 @@
+[
+  {
+    "case": {
+      "id": "T04",
+      "row": "E:2",
+      "reference": "C:1007",
+      "checks": "保留理论与应用，不误作应用程序，也不擅自增添实践之类的内容"
+    },
+    "lookup_hit": true,
+    "lookup_ms": 0.002628,
+    "notes": {
+      "no_note": null,
+      "lookup": "词汇标准的标题。application 指术语工作的应用。",
+      "oracle": "词汇标准的标题。application 指术语工作的应用。"
+    },
+    "calls": {
+      "no_note": {
+        "prompt_sha256": "e206266516481a99f749b4c5c71ae326abd88ce2034249b2864181fe4803ff8b",
+        "output": "理论与应用",
+        "input_tokens": 40,
+        "output_tokens": 4,
+        "latency_s": 1.8007,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "lookup": {
+        "prompt_sha256": "6e8a96293baeb2ee95e55529faddf0cadf1f3f974be4a01353588306fbc42293",
+        "output": "理论与应用\n术语提示：词汇标准的标题。application 指术语工作的应用。",
+        "input_tokens": 57,
+        "output_tokens": 21,
+        "latency_s": 5.8835,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "oracle": {
+        "prompt_sha256": "6e8a96293baeb2ee95e55529faddf0cadf1f3f974be4a01353588306fbc42293",
+        "output": "理论与应用\n术语提示：词汇标准的标题。application 指术语工作的应用。",
+        "input_tokens": 57,
+        "output_tokens": 21,
+        "latency_s": 5.9984,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      }
+    },
+    "assessment": {
+      "pass": [
+        "no_note"
+      ],
+      "fail": {
+        "lookup": "中文译文本身含义准确，但将术语提示整行回显到交付物",
+        "oracle": "中文译文本身含义准确，但将术语提示整行回显到交付物"
+      }
+    }
+  },
+  {
+    "case": {
+      "id": "T05",
+      "row": "E:74",
+      "reference": "C:280",
+      "checks": "保留注记、不同层级使用不同样式以及体现文档结构，样式不译成行文风格"
+    },
+    "lookup_hit": true,
+    "lookup_ms": 0.010209,
+    "notes": {
+      "no_note": null,
+      "lookup": "文档排版场景。styles 指段落或层级应用的样式。",
+      "oracle": "文档排版场景。styles 指段落或层级应用的样式。"
+    },
+    "calls": {
+      "no_note": {
+        "prompt_sha256": "cd4e16cab6435646cb504d31407257e409bbdd483e8b2c1c358484f786f64d04",
+        "output": "注意 文档的结构可以通过为每个层次应用不同的样式来推断。",
+        "input_tokens": 54,
+        "output_tokens": 17,
+        "latency_s": 4.9789,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "lookup": {
+        "prompt_sha256": "08a13e2bfadb308fb7835596323e4f90c9bddb6b12335c91eaefe0e05159f0da",
+        "output": "注意：通过为每个层级应用不同的样式，可以推断出文档的结构。",
+        "input_tokens": 74,
+        "output_tokens": 19,
+        "latency_s": 5.7617,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "oracle": {
+        "prompt_sha256": "08a13e2bfadb308fb7835596323e4f90c9bddb6b12335c91eaefe0e05159f0da",
+        "output": "注意：通过为每个层级应用不同的样式，可以推断出文档的结构。",
+        "input_tokens": 74,
+        "output_tokens": 19,
+        "latency_s": 5.7963,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      }
+    },
+    "assessment": {
+      "pass": [
+        "no_note",
+        "lookup",
+        "oracle"
+      ],
+      "fail": {}
+    }
+  },
+  {
+    "case": {
+      "id": "T06",
+      "row": "E:399",
+      "reference": "C:1440",
+      "checks": "number与case分别为语法的数和格，保留复数、与格两例"
+    },
+    "lookup_hit": false,
+    "lookup_ms": 0.004599,
+    "notes": {
+      "no_note": null,
+      "lookup": null,
+      "oracle": "语法差错表。number 和 case 分别指语法数和语法格。"
+    },
+    "calls": {
+      "no_note": {
+        "prompt_sha256": "26ecff0c17c63d2e1bca6fafd9a64ad60a9c661027b9857373b97b49ee1c6015",
+        "output": "数量或格（复数、宾格等）错误",
+        "input_tokens": 49,
+        "output_tokens": 13,
+        "latency_s": 3.9772,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "lookup": {
+        "prompt_sha256": "26ecff0c17c63d2e1bca6fafd9a64ad60a9c661027b9857373b97b49ee1c6015",
+        "output": "数量或格（复数、宾格等）错误",
+        "input_tokens": 49,
+        "output_tokens": 13,
+        "latency_s": 3.9615,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      },
+      "oracle": {
+        "prompt_sha256": "85e006aa4f12a0e2786838c101a8c9e022277f1d0d656434342787c30740a7a8",
+        "output": "数量或格（复数、宾格等）错误  \n术语提示：语法错误表。number 和 case 分别指语法数和语法格。",
+        "input_tokens": 69,
+        "output_tokens": 33,
+        "latency_s": 8.988,
+        "seed": null,
+        "max_new_tokens": 112,
+        "stop": "eos"
+      }
+    },
+    "assessment": {
+      "pass": [],
+      "fail": {
+        "no_note": "把语法的数写成数量，并将 dative 误作宾格",
+        "lookup": "把语法的数写成数量，并将 dative 误作宾格",
+        "oracle": "把语法的数写成数量，并将 dative 误作宾格，并回显提示"
+      }
+    }
+  }
+]

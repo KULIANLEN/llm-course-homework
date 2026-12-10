@@ -8,106 +8,94 @@
 
 **代码仓库**　[https://github.com/KULIANLEN/llm-course-homework](https://github.com/KULIANLEN/llm-course-homework)
 
-## 研究问题与交付物
+## 研究问题与验收
 
-任务是把标准式英文片段译成简体中文，输出逐句译文，保留术语、义务强度、否定范围、条件、数字和单位。同一份正确原文和术语表给四种协议，检验额外计算带来的收益究竟是**更容易生成合格译文**，还是**更容易选中已经生成的合格译文**。再单独控制附件信息，检查失败是否来自材料不全。
+在固定模型和英文材料时，分解、多候选生成和在同一候选库上验证选择，分别能改善标准片段翻译的哪个环节？本实验把**有没有合格候选**和**最终是否选中合格候选**分开计数，再单独检验给模型一次术语提示是否有用。
 
-在 8 条独立测试上，直接调用与单条分解均通过 8/8 的预设约束检查。三候选池覆盖 8/8，聚合和验证选择各选中 7/8。直接调用在这批题上花费最低，共 756 个输入、输出 token。验证选择在相同候选上多用了 1,362 个 token，最终通过数与聚合相同。逐句复核还发现自动检查会漏判等价表达，也会放过义务强度错误。下文保留这两类证据以及完整轨迹。
+交付物是可直接放回技术文档的简体中文片段。每题在看到生成结果前锁定必查项，包含专业词义、标签和编号、情态和否定、角色及条件。使用老师参考和错误原因逐项对照，完整表达并保留这些约束才算通过。使用允许的同义词、不同语序，或保留英文中已经存在的句子片段，均可通过。分解协议还须提取出“译文”字段。输出达到长度上限时视为未完成。评定由一次逐项复核完成，公布每份被拒稿的原因。
 
-## 数据来源、预算与独立验收
+| 老师原文件 | 全文件条数 | 开发／留出选入 | 本实验的用途 |
+|:--|--:|--:|:--|
+| `correct_translations.json` | 1,656 | 1／3 | 翻译输入和参考，覆盖编号、标签及否定 |
+| `translation_errors.json` | 504 | 1／3 | 翻译输入和硬错误约束，包括术语消歧 |
+| `contextual_polish.json` | 122 | 1／2 | 翻译输入和可接受表达的边界 |
+| **合计** | | **3／8** | 每个源句组只出现一次 |
 
-英文条款、术语映射和中文参考由课程任务自行构造，用来表现标准文本常见的限制条件。4 条开发样例验证提示、解析和检查器，8 条冻结的测试样例更换设备、句式和约束组合。另有 2 条带附件依赖的查询，用在信息对照。参考译文和检查项只供评估，模型调用获得的是问题原文、术语以及该条件允许的材料。[语料与检查规则](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/fixtures.json)
-
-| 测试题 | 核心验收点 |
-|:--|:--|
-| T01 | 维护模式、绿灯持续至少 5 秒，保持必要条件 |
-| T02 | 250 kPa 是压力上限，启动测试是例外 |
-| T03 | 参考样品的两个负温度端点和存储区间 |
-| T04 | 通气口禁止涂密封剂，接缝则要涂两层 |
-| T05 | 低于 12 V 时须在 30 秒内断开电源 |
-| T06 | 仅主管可重置计数器，两个防护罩都须已关闭 |
-| T07 | 每 24 小时检查垫片是推荐，出现裂纹后更换属义务 |
-| T08 | 两种传感器任一报告故障，都禁止启动循环 |
-
-模型为本地 Qwen3-VL-4B 的文本解码器。加载 Comfy-Org 的 FP8 权重，用矩阵缩放系数恢复为 BF16，使用共有文本位置，不加载视觉层。模型和 tokenizer 的 SHA-256、运行版本及线程参数记录在摘要中。所有候选都通过 CPU 上的实际推理生成，合成的是测试条款。运行方式使用 Python 3.12、PyTorch、Transformers 和 safetensors，无外部付费调用。[模型权重文件页](https://huggingface.co/Comfy-Org/Qwen3-VL/blob/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors) · [模型原始配置](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/raw/main/config.json) · [共享模型加载代码](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/lab_model.py)
-
-评分侧按题使用预先写好的约束检查。程序先验证参考译文本身能通过检查，再运行四协议。一个译文须通过该条所有硬条件，表中的「通过」均按这个口径计算。该检查可定位术语和关键条件的差异，也可能漏判不同表达形式或放过语义错误。下面对具体失败另给原文对照。
+按英文源句做 NFKC、空白归一和大小写折叠后分组，再目的性选择覆盖不同验收项的短片段。P130 的开发、留出与 P135 使用的源句组互斥。主实验只给英文。带标签的正误语料用于制定验收，参考译文不进提示。样本表能以 1 起始记录号定位老师原始行，文件校验值可排除版本不一致。[样本与验收项](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/teacher-cases.json)
 
 ## 四种调用协议
 
-| 协议 | 生成与选择 | 候选预算和成本记法 |
+| 协议 | 一条请求怎么运行 | 调用预算及停止 |
 |:--|:--|:--|
-| A 直接 | 用原文与术语表，贪心生成一份译文 | 1 次调用，最多 62 个输出 token |
-| B 单条分解 | 同一模型、同一材料。先列一行关键约束，再给译文，评估译文部分 | 1 次调用，最多 95 个输出 token。中间步骤也记入成本 |
-| C 多候选聚合 | 以三个种子独立采样。对空白、大小写、标点作有限归一化，选得票最多的组。平票按固定候选顺序选 | 3 次生成，各最多 62 个输出 token，温度 0.75、Top-p 0.92。归并另记录 CPU 耗时 |
-| D 同候选库验证选择 | 使用 C 的同一份三候选池。模型读原文、术语与候选后返回编号。无法解析的编号按 C 的规则退回 | 3 次候选生成加 1 次编号选择，选择最多 10 个输出 token |
+| **A 直接调用** | 以固定提示贪心生成简体译文 | 1 次，输出上限 112 token |
+| **B 单条分解** | 单次提示先整理必保留项，再给译文，程序只交付“译文”之后的文本 | 1 次，输出上限 176 token |
+| **C 候选聚合** | 用 A 的提示分别按 1301、1302、1303 采样。对格式归一后的译文计票，平票选最先出现者 | 3 次，每次上限 112 token |
+| **D 同池验证选择** | 重用 C 的三个候选。模型看到英文与编号候选，只返回候选编号。编号无效或所选输出未完成时回退 C | 3 次生成加 1 次验证，验证上限 20 token |
 
-C 和 D 的候选完全相同，所以二者差异可归到选择策略。D 按独立部署时的完整成本计入三份候选，即使实验采样只做一次。A、B 是单候选，覆盖率与最终产出合格率相同。各组不用完相同数量的 token，比较时同时给出质量和实耗。成本统计包括输入、输出（含终止 token）和模型生成耗时，加载计时另列。[协议与评估代码](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/run_translation.py)
+C 只归一 Unicode、首尾空白、反引号及句末约定的标点，保留术语、否定、编号和标签。D 没有教师标签，也不重生成或组合候选。因此 C、D 的候选覆盖在任何时候都相同。实验物理执行每题 6 次模型调用，成本对比按协议分别计入独立部署所需调用，C、D 各计入同一组三次采样。
 
-## 固定正确材料的实测
+全部使用本地 Qwen3-VL-4B 的文本权重，FP8 权重按缩放因子转为 BF16、CPU 8 线程。C、D 采样温度 0.75、top-p 0.92，其余贪心。主要成本为输入输出 token、模型调用次数和推理秒数。模型加载另记，验证所用 token 与用时计入 D。每条日志保留 seed、上限和停止方式。[运行代码](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/run_translation.py) · [模型权重](https://huggingface.co/Comfy-Org/Qwen3-VL/blob/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors)
 
-| 协议 | 候选覆盖 | 最终通过 | 覆盖时选中合格 | 调用次数 | 输入 token | 输出 token | 生成耗时（秒） |
-| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| A 直接 | 8/8 | 8/8 | 8/8 | 8 | 612 | 144 | 48.20 |
-| B 单条分解 | 8/8 | 8/8 | 8/8 | 8 | 780 | 414 | 119.63 |
-| C 多候选聚合 | 8/8 | 7/8 | 7/8 | 24 | 1,836 | 425 | 150.09 |
-| D 验证选择 | 8/8 | 7/8 | 7/8 | 32 | 3,182 | 441 | 182.32 |
+## 留出结果及成本
 
-![P130 四协议的候选覆盖、最终通过和 token 成本对照](https://raw.githubusercontent.com/KULIANLEN/llm-course-homework/main/assignments/L04/P130-translation-protocols/figures/protocol-results.png)
+| 协议 | 最终通过 | 有覆盖时选对 | 模型调用 | 输入／输出 token | 推理总秒数 | 每题中位秒数 |
+|:--|--:|--:|--:|--:|--:|--:|
+| A | 5/8 | — | 8 | 407／118 | 35.84 | 4.22 |
+| B | 6/8 | — | 8 | 479／278 | 74.51 | 8.82 |
+| C | 5/8 | 5/5 | 24 | 1,221／359 | 110.49 | 12.50 |
+| D | 5/8 | 5/5 | 32 | 2,098／375 | 131.09 | 15.03 |
 
-覆盖表示至少出现一份通过预置规则的候选。对 C 与 D，覆盖分子相同。耗时是本机 CPU 生成调用之和，模型加载与校验分别记录。本次加载与权重、配置指纹核对合计 21.24 秒。8 题中有 5 题的三份归一化译文没有重复，编号解析回退 0 次。
+四个协议在开发集均通过 3/3。留出集上 B 因 T07 多通过一题，单题推理中位数从 A 的 4.22 秒增至 8.82 秒。C 和 D 的共同 Pass@3 为 **5/8**，有覆盖的 5 题两种协议均选对。验证器改变了四道题的候选编号，最终判定没有变化。D 比 C 多用 8 次调用和 20.60 秒。模型启动耗时 55.33 秒，单独记账。
 
-| 测试题 | A 最终 | B 最终 | C/D 池合格候选数 | C 选中 | D 选中 |
-| :-- | :-- | :-- | :-- | :-- | :-- |
-| [T01 轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/T01.json) | 通过 | 通过 | 2 | 1 号 通过 | 2 号 通过 |
-| [T02 轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/T02.json) | 通过 | 通过 | 3 | 2 号 通过 | 2 号 通过 |
-| [T03 轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/T03.json) | 通过 | 通过 | 3 | 1 号 通过 | 2 号 通过 |
-| [T04 轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/T04.json) | 通过 | 通过 | 3 | 1 号 通过 | 3 号 通过 |
-| [T05 轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/T05.json) | 通过 | 通过 | 3 | 1 号 通过 | 3 号 通过 |
-| [T06 轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/T06.json) | 通过 | 通过 | 3 | 1 号 通过 | 1 号 通过 |
-| [T07 轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/T07.json) | 通过 | 通过 | 2 | 1 号 失败 | 1 号 失败 |
-| [T08 轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/T08.json) | 通过 | 通过 | 3 | 1 号 通过 | 2 号 通过 |
+| 样例及主要检查 | A | B | 候选通过数 | C 最终 | D 最终 |
+|:--|:--:|:--:|--:|:--:|:--:|
+| T01 章节与规则编号 | 通过 | 通过 | 3/3 | 通过 | 通过 |
+| T02 标签原样保留 | 未过 | 未过 | 0/3 | 未过 | 未过 |
+| T03 否定与句间关系 | 通过 | 通过 | 3/3 | 通过 | 通过 |
+| T04 术语工作中的应用 | 通过 | 通过 | 3/3 | 通过 | 通过 |
+| T05 排版层级和样式 | 通过 | 通过 | 3/3 | 通过 | 通过 |
+| T06 语法数、格及与格 | 未过 | 未过 | 0/3 | 未过 | 未过 |
+| T07 图题和相对计划值 | 未过 | 通过 | 0/3 | 未过 | 未过 |
+| T08 同意作为条件 | 通过 | 通过 | 2/3 | 通过 | 通过 |
 
-## 失败轨迹与原因
+![四协议准确率与每题模型耗时](https://raw.githubusercontent.com/KULIANLEN/llm-course-homework/main/assignments/L04/P130-translation-protocols/figures/protocol-results.png)
 
-| 轨迹 | 看到了什么 | 诊断 |
-|:--|:--|:--|
-| T07 独立测试 | 三份候选中的 2、3 号通过预设检查。三个归并桶各得一票，聚合平票选 1 号，验证模型也明确返回 1。它把更换写成「裂开则应更换」，漏过了当前裂纹检查。 | 按预设指标是有覆盖却选错，且额外的编号调用没有挽回。需要再检查选择器与评估判据是否在评同一约束。 |
-| T07 语义复核 | 源文并列 `should inspect` 与 `shall replace`。三份候选均把第一处译成「应检查」，推荐与义务的区分变弱。A 和 B 在此题也用「应检查」，尽管规则打分通过。 | 评分侧把「应」认作推荐，造成自动合格与语义忠实的差异。按标准起草口径，更准确的写法是「宜每 24 小时检查一次垫片，出现裂纹时应更换」。 |
-| T01 候选 3 | 「指示灯保持绿色至少 5 秒之前不得进入维护模式」保留了必要条件，但没有命中「除非」「才」「方」等规则。 | 关键词检查漏掉等价表达。该候选未被聚合或验证组选中，因此不改变这两组在 T01 的最终判定。 |
-| D03 开发题 | 聚合选择「检修门未锁紧」，验证选择「检修门未锁定」。预设检查只认后者，前者也表达了门必须锁紧才能启动。 | 这一条的打分改善主要体现措辞与预设词形的契合。保留原始译文可避免把它解释成普遍的语义收益。 |
+## 一次术语查询与固定资料对照
 
-T07 的协议失败、T01 的复核差异和开发题的行为都可从原始输出复查。下面保留自动结果为固定口径，不用事后规则覆盖原记录。结果结论只适用于这批标准式片段和当前配置。[T07 完整轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/T07.json) · [T01 完整轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/T01.json) · [D03 完整轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/D03.json) · [ISO 起草用语说明](https://www.iso.org/ISO-house-style.html) · [GB/T 1.1—2020 用语解读](https://cmiftc14.caams.org.cn/cntitem?id=829)
+从错误语料选三道术语题，另外比较同一直接调用模板的三种输入。无提示为基础，实际查询从本地索引按规范化英文键查一次，固定资料组把同一份术语短提示直接交给模型。短提示根据老师错误原因拟定，只有术语和场景信息。T06 特意从本地索引移除，固定资料组仍然提供提示，以观察已知漏检。检索不产生新的候选池。两组均拿到相同字串时，查询与固定资料在模型端应等价。
 
-## 单独开放外部信息
+| 样例 | 实际查询 | 无提示 | 一次查询 | 固定资料 | 观察 |
+|:--|:--|:--|:--|:--|:--|
+| T04，application | 命中 | 通过 | 未过 | 未过 | 译文含义正确，但两种有提示输入均将术语提示回显到输出 |
+| T05，styles | 命中 | 通过 | 通过 | 通过 | 三组都译出排版样式。提示改变表达，验收结果相同 |
+| T06，number / case | 漏检 | 未过 | 未过 | 未过 | 固定组拿到语法场景仍将“数”写为“数量”、将“与格”写成“宾格”，并回显提示 |
+| **合计** | **2/3** | **2/3** | **1/3** | **1/3** | 最终产物按同一验收项检查，提示行单独视为输出格式失败 |
 
-I01 和 I02 分别把吹扫的最短时间、检查的最长间隔放在独立附件。源条款只含附件标识。对照一没有附件，提示保留引用且标出缺口。对照二直接提供正确附件。对照三只允许一次按编号的精确查表，把找到的同一内容交给模型。后两组最终提示逐字符相等，均贪心生成。这个设计比较输入信息能否改变结论，查表成本单记。
+无提示、一次查询和固定资料三组的模型推理分别耗时 10.76、15.61 和 20.78 秒，输入／输出 token 分别为 143／34、180／53 和 200／73。三次字典查询均低于 0.01 毫秒。T06 既有一次实际获取失败，又有正确语法提示提供后仍误译的失败。由此应先检查提示怎么被使用。只增加索引命中不会修复这个样例。
 
-| 条件 | 正确展开数值和界限 | 明确标出缺附件 |
-| :-- | :-- | :-- |
-| 无附件 | 0/2 | 2/2 |
-| 固定提供正确附件 | 2/2 | 0/2 |
-| 按编号查一次 | 2/2 | 0/2 |
+## 失败轨迹与下一项最小实验
 
-I01 无附件时保留最小吹扫时间的附件引用，得到附件后补全为**不得少于 35 秒**。I02 无附件时保留检查间隔的附件引用，得到附件后补全为**不得超过 48 小时**。两题的固定附件与查表条件均生成了逐字相同的答复。后两组输入合计 228 token、输出合计 44 token，无附件组分别为 208 和 42。查表组另记录一次本地检索时长。该对照表明在这两个问题上，读取缺失材料改变了可交付内容，取得正确材料后模型能够纳入数值。[I01 轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/I01.json) · [I02 轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/traces/I02.json)
+- **T02，标签在生成阶段丢失。** A、B 和三个采样都把 `<Etymology>` 变成 `<词源>`。C 在两份相同答案中选第 1 份，D 返回第 2 份，交付的标签同样被改写。模型选择再准确也只能在三份失败译文之间选择。
+- **T06，候选池缺少合格答案，验证器还偏向更差的一份。** C 平票落到第 1 份，它保留“与格”却把语法的“数”写成“数量”。D 选第 2 份，连“与格”也写成“宾格”。严格验收两份都失败，严重程度有区别。
+- **T07，分解保住了比较关系。** A 以及三个采样把 `variance against plan` 写成方差与计划的比较，B 的译文是相对计划值的偏差。挑选再多次仍只能在现有候选之间选择。
+- **T08，语义接近的输出仍要检查条件。** 第 2 份把接受者同意这一前提改成对 S 的行为指令，另两份保留前提。C 选第 1 份，D 选第 3 份，均通过。同一道题内的不同表述无需按字面全等。
 
-## 下一项最小实验
+**下一轮最小实验。** 先只改生成提示中的约束表达。在同一英文、模型、三个种子和输出预算下，基线用原提示，试验组明确约定“标签原样照抄，术语和例项逐项在最终一行落实”。T06 两组都提供同一份提示，并增加预先锁定的同类型新片段。对每个候选逐项盲核，先比较候选有无合格译文，再用冻结的 C、D 选择。如果新增的合格候选能稳定被选中，我会优先修生成约束。若新候选池已出现合格答案、交付仍错，再给原验证器增加单个标签或术语的验收检查。若两组覆盖相同且错误仍集中在例项词义，应单独查验术语条目是否提供了具体词对。
 
-冻结现有原文、候选、聚合结果和验证选择，**只替换验收判据**。对保留相同意思的两种否定句式、同一数值上下限和「宜／应」最小对照进行逐项盲审。审阅时隐藏候选出自哪个协议，按规范强度、值域和作用对象标注，每项记录原文与译文中对应的片段。
+这些数字来自 8 道有目的挑选的短片段，足以复查上述轨迹。扩大到更长条款、多段指代和不同语种前，应另留独立源句组。
 
-要看的结果是：第一，T01 一类的等价表达能否从误拒恢复。第二，T07 中把建议改成义务的候选是否仍被视为覆盖。若术语语义复核后池里没有合格译文，应先改善材料或候选生成。若池里仍有合格译文、选中的却依然有错，应再比较按关键约束打分的选择器。这样可用同一池区分评估误差、生成缺口和选择损失。
+## 复现
 
-## 复现与归档
-
-在仓库根目录准备 Python 3.12 环境和权重、tokenizer 文件夹。Tokenizer 使用 ComfyUI 的 `qwen25_tokenizer`，其特殊聊天 token ID 和文件指纹与运行记录一起核对。权重与 tokenizer 从公开来源或本机缓存加载。执行时将路径替换成相应的本地路径。[Tokenizer 文件夹](https://github.com/Comfy-Org/ComfyUI/tree/master/comfy/text_encoders/qwen25_tokenizer) · [依赖清单](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/requirements.txt)
+从项目根目录运行。需要老师原始三份 JSON、本地模型权重和 Qwen 分词器目录。在课程环境中可用 `uv` 安装依赖。发布的逐题记录包含候选原输出、提取结果、投票组、验证决定、失败项和资源。老师原始英文、参考译文和完整提示可用样本指针及运行脚本在本地产生。下列命令默认报告同一批材料，复跑时间随硬件而变。[依赖文件](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/requirements.txt) · [分词器文件](https://github.com/Comfy-Org/ComfyUI/tree/master/comfy/text_encoders/qwen25_tokenizer)
 
 ```bash
 uv venv --python 3.12
-uv pip install --python .venv/bin/python -r assignments/L04/requirements.txt
+uv pip install -r assignments/L04/requirements.txt
 .venv/bin/python assignments/L04/P130-translation-protocols/run_translation.py \
+  --materials /path/to/sucai \
   --weights /path/to/qwen3vl_4b_fp8_scaled.safetensors \
-  --tokenizer /path/to/qwen25_tokenizer --threads 8 \
-  --out assignments/L04/P130-translation-protocols/runs/local_replay
+  --tokenizer /path/to/qwen25_tokenizer \
+  --out /tmp/l4-p130
 ```
 
-每题 JSON 保留输入、候选原文、三份候选的逐项合格结果、归并与选择过程、最终译文及资源计数。摘要分别统计开发集、测试集和附件对照。重跑时先对照模型指纹、样本、输出和 token，耗时会随硬件和系统负载变化。[完整轨迹](https://github.com/KULIANLEN/llm-course-homework/tree/main/assignments/L04/P130-translation-protocols/runs/recorded/traces) · [运行摘要](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/summary.json)
+独立评定记录在 `grading.json`，汇总程序读取完整运行日志和评定后重算表格。再次运行出现文本差异时，使用相同验收项重新评定。[逐题判据与评定](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/grading.json) · [留出逐题轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/test.json) · [开发逐题轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/dev.json) · [术语对照轨迹](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/feedback.json) · [汇总数据](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/P130-translation-protocols/runs/recorded/summary.json) · [汇总代码](https://github.com/KULIANLEN/llm-course-homework/blob/main/assignments/L04/record_teacher_runs.py)

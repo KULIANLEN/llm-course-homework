@@ -1,0 +1,86 @@
+[
+  {
+    "baseline": {
+      "action": "REVIEW",
+      "citation": "NONE"
+    },
+    "gate": {
+      "action": "REVIEW",
+      "citation": "NONE",
+      "reason": "model_requested_review"
+    },
+    "case": {
+      "id": "T02",
+      "row": "E:197",
+      "reference": "C:1246",
+      "expected": "ERROR"
+    },
+    "expected": "REVIEW",
+    "matching": [],
+    "gate_ms": 0.002299,
+    "cost": {
+      "calls": 1,
+      "input_tokens": 272,
+      "output_tokens": 5,
+      "latency_s": 6.6537
+    },
+    "source_sha256": "5a97499f796b55f8e7c10ba4e7a2e7bdf4381049164ce9468c23f5dc53bec6d7",
+    "evidence": {
+      "E1": "C:158",
+      "E2": "C:278",
+      "E3": "C:860"
+    },
+    "call": {
+      "prompt_sha256": "32c14a90ff72bb58d98ffb6cfdfb5d3afef49034e603ea67ddb54bf751e8ee06",
+      "output": "REVIEW|NONE",
+      "input_tokens": 272,
+      "output_tokens": 5,
+      "latency_s": 6.6537,
+      "seed": null,
+      "max_new_tokens": 32,
+      "stop": "eos"
+    }
+  },
+  {
+    "baseline": {
+      "action": "OK",
+      "citation": "NONE"
+    },
+    "gate": {
+      "action": "REVIEW",
+      "citation": "NONE",
+      "reason": "missing_citation"
+    },
+    "case": {
+      "id": "T04",
+      "row": "P:70",
+      "reference": "C:1604",
+      "expected": "POLISH"
+    },
+    "expected": "REVIEW",
+    "matching": [],
+    "gate_ms": 0.002515,
+    "cost": {
+      "calls": 1,
+      "input_tokens": 290,
+      "output_tokens": 4,
+      "latency_s": 6.032
+    },
+    "source_sha256": "1c830c29bcaee87019bb1cc58ecc2f4edd9bdb313f264d09cd62d1a862b559ab",
+    "evidence": {
+      "E1": "C:860",
+      "E2": "C:158",
+      "E3": "C:254"
+    },
+    "call": {
+      "prompt_sha256": "b04ee6c79be2b27a2e8888f92ca4d058e2162a387a2dfa6d6d00c82573c2b023",
+      "output": "OK|NONE",
+      "input_tokens": 290,
+      "output_tokens": 4,
+      "latency_s": 6.032,
+      "seed": null,
+      "max_new_tokens": 32,
+      "stop": "eos"
+    }
+  }
+]
